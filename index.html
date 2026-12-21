@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>دكتورنا كفر الشيخ | الدليل الطبي الأول بمحافظة كفر الشيخ</title>
-<meta name="description" content="ابحث عن طبيب، احجز موعدك، واعرف أقرب صيدلية مناوبة ومستشفى ومعمل تحاليل في كل مراكز محافظة كفر الشيخ.">
+<meta name="description" content="ابحث عن طبيب وكلّم العيادة على طول، واعرف أقرب صيدلية مناوبة ومستشفى ومعمل تحاليل في كل مراكز محافظة كفر الشيخ.">
 <meta property="og:title" content="دكتورنا كفر الشيخ">
 <meta property="og:description" content="صحتك وصحة أسرتك في مكان واحد — أطباء، مستشفيات، صيدليات، معامل وأشعة في كل مراكز كفر الشيخ.">
-<meta property="og:image" content="img/hero.webp">
+<meta property="og:image" content="https://doktorna-kfs.vercel.app/img/hero.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A1F44'/%3E%3Cpath d='M14 52V30a18 18 0 0 1 36 0v22' fill='none' stroke='%23E3C565' stroke-width='4'/%3E%3Cpath d='M29 25h6v6h6v6h-6v6h-6v-6h-6v-6h6z' fill='%23C9A227'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -391,10 +391,6 @@ html.dark .results-count b{color:var(--gold2)}
 
 /* Bookings / stack */
 .stack{display:grid;gap:15px;padding-bottom:36px;max-width:760px}
-.booking-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 6px 20px rgba(10,31,68,.05)}
-.booking-card h3{font-size:18px;font-weight:700}
-.b-date{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
-.b-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 
 /* Footer */
 footer.site{margin-top:76px;background:linear-gradient(170deg,var(--navy2),#061633);color:#C9D6EE;position:relative}
@@ -420,7 +416,7 @@ footer.site::before{content:"";display:block;height:3px;background:var(--gold-gr
 .toast{position:fixed;bottom:26px;inset-inline:0;margin-inline:auto;width:fit-content;max-width:calc(100% - 36px);z-index:120;background:var(--navy);color:#fff;font-weight:700;font-size:14.5px;padding:14px 24px;border-radius:15px;border:1px solid rgba(227,197,101,.55);box-shadow:var(--shadow-lg);opacity:0;transform:translateY(16px);pointer-events:none;transition:.35s;text-align:center}
 .toast.show{opacity:1;transform:none}
 
-/* ===== Sheet (profile / booking) ===== */
+/* ===== Sheet (doctor profile) ===== */
 .overlay{position:fixed;inset:0;z-index:100;background:rgba(5,15,38,.62);backdrop-filter:blur(5px);display:none;align-items:flex-end;justify-content:center}
 .overlay.show{display:flex}
 .sheet{background:var(--card);width:100%;max-width:680px;max-height:93dvh;overflow-y:auto;border-radius:28px 28px 0 0;padding:14px 22px 34px;animation:sheetUp .4s cubic-bezier(.2,.9,.3,1) both;scrollbar-width:thin}
@@ -436,8 +432,6 @@ footer.site::before{content:"";display:block;height:3px;background:var(--gold-gr
 html.dark .prof-act{color:var(--gold2)}
 .prof-act svg.ic{width:21px;height:21px}
 .prof-act:hover{border-color:var(--gold);transform:translateY(-2px)}
-.big-book{width:100%;margin-top:16px;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--gold-grad);color:var(--navy);font-family:var(--font-h);font-weight:700;font-size:17px;padding:17px;border-radius:16px;box-shadow:0 16px 32px rgba(201,162,39,.4);transition:.25s}
-.big-book:hover{transform:translateY(-2px)}
 .sheet h3.sec{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:700;margin:28px 0 13px}
 .sheet h3.sec svg.ic{color:var(--gold-deep)}
 html.dark .sheet h3.sec svg.ic{color:var(--gold2)}
@@ -447,41 +441,6 @@ html.dark .sheet h3.sec svg.ic{color:var(--gold2)}
 .hours-table td:last-child{text-align:end}
 .hours-table tr.today td{background:#FBF3DC;color:#6E5608}
 html.dark .hours-table tr.today td{background:#3A2F0E;color:var(--gold2)}
-.review{border:1px solid var(--line);border-radius:16px;padding:17px;margin-bottom:11px;background:var(--soft2)}
-.r-head{display:flex;align-items:center;gap:11px}
-.r-av{width:40px;height:40px;border-radius:13px;background:var(--navy);color:var(--gold2);display:grid;place-items:center;font-family:var(--font-h);font-weight:700}
-.review p{color:var(--ink2);font-size:14.5px;margin-top:10px}
-.similar{display:grid;gap:14px}
-@media(min-width:620px){.similar{grid-template-columns:repeat(2,1fr)}}
-.steps-bar{display:flex;gap:7px;margin:6px 0 22px}
-.steps-bar span{flex:1;height:6px;border-radius:99px;background:var(--line);transition:.3s}
-.steps-bar span.on{background:var(--gold-grad)}
-.day-row{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
-.day-row::-webkit-scrollbar{display:none}
-.day-btn{flex:none;min-width:76px;border:1.5px solid var(--line);background:var(--soft2);border-radius:16px;padding:12px 10px;text-align:center;transition:.25s}
-.day-btn small{display:block;color:var(--muted);font-weight:700;font-size:12px}
-.day-btn b{font-family:var(--font-h);font-size:17px;font-weight:700}
-.day-btn.on{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 10px 22px rgba(10,31,68,.3)}
-.day-btn.on small{color:var(--gold2)}
-.slot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-@media(min-width:560px){.slot-grid{grid-template-columns:repeat(4,1fr)}}
-.slot{border:1.5px solid var(--line);background:var(--soft2);border-radius:13px;padding:12px 6px;font-weight:700;font-size:14px;transition:.25s}
-.slot:hover:not(:disabled){border-color:var(--gold)}
-.slot.on{background:var(--gold-grad);border-color:transparent;color:var(--navy)}
-.slot:disabled{opacity:.38;text-decoration:line-through;cursor:not-allowed}
-.field{margin-bottom:16px}
-.field label{display:block;font-weight:700;font-size:14px;margin-bottom:8px}
-.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);background:var(--soft2);border-radius:14px;padding:14px 16px;outline:none;transition:.25s}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);background:var(--card)}
-.field .err{display:none;color:var(--red);font-size:13px;font-weight:700;margin-top:7px}
-.field.bad input{border-color:var(--red)}
-.field.bad .err{display:block}
-.summary-box{background:var(--soft);border:1px solid var(--line);border-radius:17px;padding:18px 20px;margin-bottom:20px;display:grid;gap:8px;font-size:14.5px}
-.summary-box b{font-family:var(--font-h)}
-.confirm-box{text-align:center;padding:16px 0 4px}
-.confirm-ic{width:88px;height:88px;margin:0 auto 18px;border-radius:50%;background:var(--green-bg);color:var(--green);display:grid;place-items:center;border:2px solid color-mix(in srgb,var(--green) 35%,transparent)}
-.confirm-ic svg.ic{width:42px;height:42px}
-.confirm-num{display:inline-block;margin-top:16px;background:var(--navy);color:var(--gold2);font-family:var(--font-h);font-weight:700;font-size:19px;letter-spacing:1px;padding:12px 28px;border-radius:15px;border:1px dashed rgba(227,197,101,.65)}
 @media(max-width:430px){
   .doc-top h3,.place-head h3{font-size:16.5px}
   .book-btn{padding:12px 15px;font-size:14px}
@@ -556,6 +515,31 @@ html.dark .guide-steps .now{color:var(--gold2)}
   .tabbar button.tab-sos.on{background:var(--red-bg);color:var(--red)}
 }
 
+
+/* v5 fix: hours rows are divs, lay them out as flex rows */
+.hours-table>div{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 12px;border-bottom:1px solid var(--line);color:var(--ink2);font-weight:500}
+.hours-table>div span{font-weight:700;color:var(--ink)}
+.hours-table>div.today{background:#FBF3DC;border-radius:10px}
+.hours-table>div.today span,.hours-table>div.today b{color:#6E5608}
+html.dark .hours-table>div.today{background:#3A2F0E}
+html.dark .hours-table>div.today span,html.dark .hours-table>div.today b{color:var(--gold2)}
+/* v5: symptom chips + nearest + profile CTA */
+.sym-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.sym-label{color:var(--gold2);font-weight:700;font-size:14px}
+.sym-chip{border:1.5px solid rgba(227,197,101,.55);color:#fff;background:rgba(255,255,255,.07);border-radius:99px;padding:8px 15px;font-weight:700;font-size:14px;min-height:40px;transition:.25s;font-family:inherit;cursor:pointer}
+.sym-chip:hover{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.nearest-btn{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--gold);color:var(--navy);background:var(--gold-grad);border-radius:99px;padding:8px 16px;font-weight:800;font-size:14px;min-height:40px;transition:.25s;font-family:inherit;cursor:pointer}
+.nearest-btn svg.ic{width:17px;height:17px}
+.nearest-btn:hover{transform:translateY(-2px)}
+.prof-cta-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.prof-cta{display:flex;align-items:center;justify-content:center;gap:9px;padding:16px 10px;border-radius:16px;font-family:var(--font-h);font-weight:700;font-size:16px;transition:.25s;text-align:center}
+.prof-cta svg.ic{width:20px;height:20px;flex:none}
+.prof-cta.call{background:var(--navy);color:#fff;box-shadow:0 14px 28px rgba(10,31,68,.3)}
+.prof-cta.wa{background:#1DA851;color:#fff;box-shadow:0 14px 28px rgba(29,168,81,.3)}
+.prof-cta:hover{transform:translateY(-2px)}
+.prof-cta.disabled{background:var(--soft2);color:var(--muted);box-shadow:none;cursor:default}
+.prof-cta.disabled:hover{transform:none}
+.prof-note{margin-top:14px;color:var(--muted);font-weight:600;font-size:13.5px;text-align:center}
 </style>
 </head>
 <body>
@@ -570,13 +554,13 @@ html.dark .guide-steps .now{color:var(--gold2)}
         <button data-nav="home" onclick="go('home')">الرئيسية</button>
         <button data-nav="doctors" onclick="go('doctors')">الأطباء</button>
         <button data-nav="services" onclick="go('services')">الخدمات الطبية</button>
-        <button data-nav="bookings" onclick="go('bookings')">حجوزاتي</button>
+        <button data-nav="favs" onclick="go('favs')">المفضلة</button>
         <button data-nav="sos" onclick="go('sos')">الطوارئ</button>
       </nav>
       <div class="hd-actions">
         <button class="icon-btn" onclick="go('favs')" aria-label="المفضلة"><span data-ic="heart"></span><span class="dot" id="favDot">0</span></button>
         <button class="icon-btn" onclick="toggleTheme()" aria-label="الوضع الليلي"><span data-ic="moon" id="themeIc"></span></button>
-        <button class="cta-btn" onclick="go('doctors')"><span data-ic="calendar"></span><span>احجز موعدك</span></button>
+        <button class="cta-btn" onclick="go('doctors')"><span data-ic="search"></span><span>دوّر على دكتور</span></button>
       </div>
     </div>
   </div>
@@ -589,13 +573,23 @@ html.dark .guide-steps .now{color:var(--gold2)}
     <div class="wrap hero-grid">
       <div>
         <span class="eyebrow"><span class="pulse"></span> الدليل الطبي لمحافظة كفر الشيخ</span>
-        <h1>دوّر على دكتورك في كفر الشيخ<br>واحجز <span class="hl">موعدك<svg viewBox="0 0 200 12" preserveAspectRatio="none"><path d="M3 9C60 3 140 3 197 8" stroke="#C9A227" stroke-width="5" fill="none" stroke-linecap="round"/></svg></span> بسهولة</h1>
-        <p class="lead">اكتب اسم الدكتور أو التخصص، واختار مركزك، وهتلاقي السعر والمواعيد وتحجز على طول.</p>
+        <h1>دوّر على دكتورك في كفر الشيخ<br>وكلّم <span class="hl">العيادة<svg viewBox="0 0 200 12" preserveAspectRatio="none"><path d="M3 9C60 3 140 3 197 8" stroke="#C9A227" stroke-width="5" fill="none" stroke-linecap="round"/></svg></span> بسهولة</h1>
+        <p class="lead">اكتب اسم الدكتور أو التخصص أو حتى العرض اللي حاسس بيه، واختار مركزك، وهتلاقي رقم العيادة والواتساب والعنوان والمواعيد.</p>
         <form class="search-card" onsubmit="heroGo();return false">
-          <label class="search-field"><span data-ic="search"></span><input id="heroSearch" type="search" placeholder="اسم الدكتور أو التخصص… مثال: عيون"></label>
+          <label class="search-field"><span data-ic="search"></span><input id="heroSearch" type="search" placeholder="اسم الدكتور أو التخصص أو العرض… مثال: وجع ضرس"></label>
           <label class="search-sel"><span data-ic="pin"></span><select id="heroCenter"></select></label>
           <button class="search-btn" type="submit"><span data-ic="search"></span> دوّر</button>
         </form>
+        <div class="sym-row">
+          <span class="sym-label">بحث بالأعراض:</span>
+          <button class="sym-chip" onclick="symptomGo('وجع ضرس')">وجع ضرس؟</button>
+          <button class="sym-chip" onclick="symptomGo('صداع')">صداع؟</button>
+          <button class="sym-chip" onclick="symptomGo('كحة')">كحة؟</button>
+          <button class="sym-chip" onclick="symptomGo('وجع ظهر')">وجع ظهر؟</button>
+          <button class="sym-chip" onclick="symptomGo('نظر ضعيف')">نظر ضعيف؟</button>
+          <button class="sym-chip" onclick="symptomGo('حساسية جلد')">حساسية جلد؟</button>
+          <button class="nearest-btn" onclick="nearestCenter()"><span data-ic="pin"></span> الأقرب ليا</button>
+        </div>
       </div>
       <div class="hero-visual">
         <div class="arch"><img src="img/hero.webp" alt="طبيب يستقبل أمًا وطفلها في عيادة حديثة بكفر الشيخ" fetchpriority="high"></div>
@@ -605,7 +599,7 @@ html.dark .guide-steps .now{color:var(--gold2)}
 
 
   <div class="wrap"><div class="action-tiles">
-    <button class="a-tile gold" onclick="go('doctors')"><span class="a-ic"><span data-ic="calendar"></span></span><b>احجز دكتور</b><small>اختار التخصص والموعد</small></button>
+    <button class="a-tile gold" onclick="go('doctors')"><span class="a-ic"><span data-ic="search"></span></span><b>دوّر على دكتور</b><small>اختار التخصص وكلّم العيادة</small></button>
     <button class="a-tile" onclick="openService('pharmacies','duty')"><span class="a-ic"><span data-ic="mortar"></span></span><b>صيدلية مناوبة الليلة</b><small id="dutyHint">شغالة دلوقتي جنبك</small></button>
     <button class="a-tile" onclick="openService('hospitals')"><span class="a-ic"><span data-ic="hospital"></span></span><b>مستشفى قريبة</b><small>حكومي وخاص وجامعي</small></button>
     <button class="a-tile red" onclick="go('sos')"><span class="a-ic"><span data-ic="siren"></span></span><b>طوارئ</b><small>أرقام ومستشفيات ٢٤ ساعة</small></button>
@@ -642,12 +636,12 @@ html.dark .guide-steps .now{color:var(--gold2)}
 
   <section class="block wrap reveal">
     <div class="sec-head">
-      <h2>احجز دورك في ٣ خطوات</h2>
+      <h2>اوصل لدكتورك في ٣ خطوات</h2>
     </div>
     <div class="steps">
       <div class="step"><span class="n">1</span><div class="s-ic"><span data-ic="search"></span></div><h3>دوّر واختار</h3><p>ابحث بالتخصص أو اسم الطبيب، وفلتر بالمركز وسعر الكشف، وقارن التقييمات والمواعيد.</p></div>
-      <div class="step"><span class="n">2</span><div class="s-ic"><span data-ic="calendar"></span></div><h3>احجز موعدك</h3><p>اختر اليوم والساعة المناسبة واكتب اسمك ورقمك — من غير حساب ومن غير أي رسوم إضافية.</p></div>
-      <div class="step"><span class="n">3</span><div class="s-ic"><span data-ic="checkCircle"></span></div><h3>روح على دورك</h3><p>هيوصلك رقم حجز، وادفع سعر الكشف في العيادة بس. وتقدر تلغي أو تعدّل من «حجوزاتي».</p></div>
+      <div class="step"><span class="n">2</span><div class="s-ic"><span data-ic="phone"></span></div><h3>كلّم العيادة</h3><p>اتصل أو ابعت واتساب للعيادة على طول من صفحة الدكتور، واسأل عن المواعيد وسعر الكشف.</p></div>
+      <div class="step"><span class="n">3</span><div class="s-ic"><span data-ic="pin"></span></div><h3>روح في موعدك</h3><p>العنوان وزر الاتجاهات موجودين في صفحة الدكتور عشان توصل للعيادة من غير ما تتوه.</p></div>
     </div>
   </section>
 
@@ -664,11 +658,11 @@ html.dark .guide-steps .now{color:var(--gold2)}
     <div class="join">
       <div class="join-txt">
         <h2>دكتور أو صاحب عيادة؟<br><em>فعّل صفحتك</em> وخلّي المرضى يوصلوا لك</h2>
-        <p>مرضى كل مراكز المحافظة بيدوروا على طبيب دلوقتي. صفحة عيادتك على «دكتورنا» بتخليهم يشوفوا مواعيدك وعنوانك وسعر الكشف ويحجزوا عندك أونلاين.</p>
+        <p>مرضى كل مراكز المحافظة بيدوروا على طبيب دلوقتي. صفحة عيادتك على «دكتورنا» بتخليهم يشوفوا بياناتك ومواعيدك وعنوانك وسعر الكشف ويكلموك تليفون أو واتساب على طول.</p>
         <ul class="join-list">
-          <li><span data-ic="checkCircle"></span> حجوزات المرضى توصلك منظمة بالدور والموعد</li>
-          <li><span data-ic="checkCircle"></span> تقييمات حقيقية من مرضاك تبني سمعتك</li>
-          <li><span data-ic="checkCircle"></span> الشهر الأول مجانًا بالكامل، وبعده اشتراك رمزي أو عمولة بسيطة على الحجز</li>
+          <li><span data-ic="checkCircle"></span> المرضى يوصلوا لك مباشرة: اتصال وواتساب واتجاهات من صفحتك</li>
+          <li><span data-ic="checkCircle"></span> صفحة خاصة بلينك تقدر تشاركه على فيس وواتساب</li>
+          <li><span data-ic="checkCircle"></span> الشهر الأول مجانًا بالكامل، وبعده اشتراك شهري رمزي عشان تظهر في الأول</li>
         </ul>
         <a class="wa-btn" href="https://wa.me/201091505674?text=%D8%A3%D9%86%D8%A7%20%D8%B7%D8%A8%D9%8A%D8%A8%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D9%81%D8%B9%D9%91%D9%84%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%AA%D9%8A%20%D8%B9%D9%84%D9%89%20%D8%AF%D9%83%D8%AA%D9%88%D8%B1%D9%86%D8%A7%20%D9%83%D9%81%D8%B1%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AE" target="_blank" rel="noopener"><span data-ic="whatsapp"></span> كلمنا واتساب 01091505674</a>
       </div>
@@ -690,7 +684,7 @@ html.dark .guide-steps .now{color:var(--gold2)}
     <div class="page-head">
       <button class="back-btn" onclick="go('home')"><span data-ic="arrowR"></span> رجوع للرئيسية</button>
       <h1>اختار دكتورك</h1>
-      <div class="guide-steps"><span class="done"><i>١</i> التخصص</span><span class="arr">←</span><span class="now"><i>٢</i> الدكتور</span><span class="arr">←</span><span><i>٣</i> احجز موعدك</span></div>
+      <div class="guide-steps"><span class="done"><i>١</i> التخصص</span><span class="arr">←</span><span class="now"><i>٢</i> الدكتور</span><span class="arr">←</span><span><i>٣</i> كلّم العيادة</span></div>
     </div>
     <div class="chips" id="specChips"></div>
     <div class="toolbar">
@@ -721,7 +715,6 @@ html.dark .guide-steps .now{color:var(--gold2)}
         </div>
         <div class="f-group">
           <h4><span data-ic="clock"></span> خيارات إضافية</h4>
-          <label class="switch-row">الحجز أونلاين متاح <span class="switch" id="swOnline" onclick="toggleSwitch('online')"></span></label>
           <label class="switch-row">مفتوح الآن <span class="switch" id="swOpen" onclick="toggleSwitch('open')"></span></label>
         </div>
       </div>
@@ -763,18 +756,6 @@ html.dark .guide-steps .now{color:var(--gold2)}
     <div class="chips" id="svcTypeChips" style="padding-top:14px"></div>
     <p class="results-count" id="svcCount"></p>
     <div class="place-grid" id="svcGrid" style="padding-bottom:30px"></div>
-  </div>
-</div>
-
-<!-- ================= BOOKINGS ================= -->
-<div class="view" id="view-bookings">
-  <div class="wrap">
-    <div class="page-head">
-      <h1>حجوزاتي</h1>
-      <p>مواعيدك المحفوظة على جهازك. تقدر تتصل بالعيادة أو تلغي الحجز لو مش هتقدر تروح.</p>
-    </div>
-    <div style="height:26px"></div>
-    <div class="stack" id="bookingsList"></div>
   </div>
 </div>
 
@@ -826,9 +807,8 @@ html.dark .guide-steps .now{color:var(--gold2)}
       <div>
         <h4>أقسام الموقع</h4>
         <ul>
-          <li><button onclick="go('doctors')">الأطباء والحجز</button></li>
+          <li><button onclick="go('doctors')">الأطباء</button></li>
           <li><button onclick="go('services')">الخدمات الطبية</button></li>
-          <li><button onclick="go('bookings')">حجوزاتي</button></li>
           <li><button onclick="go('favs')">المفضلة</button></li>
           <li><button onclick="go('sos')">الطوارئ</button></li>
         </ul>
@@ -867,7 +847,7 @@ html.dark .guide-steps .now{color:var(--gold2)}
   <button data-nav="home" onclick="go('home')"><span data-ic="home"></span>الرئيسية</button>
   <button data-nav="doctors" onclick="go('doctors')"><span data-ic="stethoscope"></span>الأطباء</button>
   <button data-nav="services" onclick="go('services')"><span data-ic="hospital"></span>الخدمات</button>
-  <button data-nav="bookings" onclick="go('bookings')"><span data-ic="calendar"></span>حجوزاتي</button>
+  <button data-nav="favs" onclick="go('favs')"><span data-ic="heart"></span>المفضلة</button>
   <button data-nav="sos" class="tab-sos" onclick="go('sos')"><span data-ic="siren"></span>طوارئ</button>
 </nav>
 <button class="sos-fab" onclick="go('sos')" aria-label="الطوارئ"><span data-ic="siren"></span></button>
@@ -1085,8 +1065,8 @@ REAL_DOCTORS.forEach(r=>addDoctor({
   name:r[0],gender:r[1]||'m',spec:r[2],degree:r[3]||'طبيب متخصص',
   center:r[4],address:r[5]||r[4],phone:r[6]||'',
   price:(r[7]==null?null:r[7]),rating:null,reviews:0,
-  online:true,openH:null,closeH:null,offDay:null,wait:20,exp:null,real:true,
-  about:'طبيب '+specOf(r[2]).name+' بمركز '+r[4]+' بمحافظة كفر الشيخ. للحجز والاستفسار عن المواعيد وسعر الكشف تواصل مع العيادة.'
+  openH:null,closeH:null,offDay:null,wait:20,exp:null,real:true,
+  about:'طبيب '+specOf(r[2]).name+' بمركز '+r[4]+' بمحافظة كفر الشيخ. للاستفسار عن المواعيد وسعر الكشف تواصل مع العيادة تليفون أو واتساب.'
 }));
 const MAIN_SPECS=['internal','peds','obgyn','dental','ortho','derma','eye','ent','cardio','neuro','uro','surgery'];
 function sampleDoctor(specId){
@@ -1098,7 +1078,7 @@ function sampleDoctor(specId){
     degree:pick(DEGREES),center,address:pick(AREAS)+'، '+pick(STREETS)+'، '+center,
     phone:'',price:pick([120,150,150,180,200,200,250,250,300,350,400,500]),
     rating:Math.round((4.2+rnd()*0.8)*10)/10,reviews:24+Math.floor(rnd()*380),
-    online:rnd()<0.8,openH,closeH:Math.min(openH+pick([4,5,6]),23),
+    openH,closeH:(rnd(),Math.min(openH+pick([4,5,6]),23)),/* rnd() keeps v4 sample sequence */
     offDay:pick([5,5,5,6,null]),wait:pick([10,15,20,25,30]),exp:5+Math.floor(rnd()*24),real:false,
     about:'خبرة واسعة في تشخيص وعلاج حالات '+specOf(specId).name+'، ومتابعة دقيقة للحالات مع شرح مبسط لخطة العلاج للمريض.'
   });
@@ -1169,27 +1149,13 @@ const EMERGENCY_NUMS=[
  {icon:'pin',name:'طوارئ الطرق',num:'136',sub:'حوادث الطرق السريعة'},
  {icon:'baby',name:'خط نجدة الطفل',num:'16000',sub:'حماية الأطفال ٢٤ ساعة'}
 ];
-const TESTIMONIALS=[
- {name:'أم مريم — كفر الشيخ',text:'كنت بدور على دكتورة نسا قريبة وسعرها مناسب، لقيت كل المعلومات والتقييمات وحجزت في دقيقتين من غير ما ألف على العيادات.',rate:5},
- {name:'أستاذ محمود — الحامول',text:'أحلى حاجة إنك شايف سعر الكشف ومواعيد العيادة قبل ما تروح، وحجزت لوالدي عند دكتور قلب ووصلنا لقينا دورنا جاهز.',rate:5},
- {name:'سارة ع. — دسوق',text:'الساعة 2 بالليل احتجت صيدلية مناوبة، فتحت الموقع لقيتها على طول برقمها وعنوانها. خدمة ممتازة لأهل المحافظة.',rate:5}
-];
 const FAQS=[
- {q:'إزاي أحجز موعد عند طبيب؟',a:'اختر الطبيب من صفحة الأطباء، واضغط «احجز موعد»، واختر اليوم والساعة، واكتب اسمك ورقم موبايلك. هيظهر لك رقم حجز، والدفع بيكون في العيادة من غير أي رسوم إضافية.'},
- {q:'هل الحجز بيكلفني حاجة زيادة؟',a:'لا، الحجز مجاني تمامًا للمريض. بتدفع سعر الكشف المعلن في العيادة فقط، والموقع لا يحصّل أي مبلغ منك.'},
- {q:'أقدر ألغي الحجز لو مش هقدر أروح؟',a:'أيوه، من صفحة «حجوزاتي» تقدر تلغي الحجز في أي وقت قبل الموعد، وكده الدور يروح لمريض تاني محتاجه.'},
+ {q:'إزاي أتواصل مع الدكتور؟',a:'افتح صفحة الدكتور وهتلاقي زرار الاتصال وزرار الواتساب والعنوان وزر الاتجاهات. كلّم العيادة على طول واسأل عن المواعيد وسعر الكشف، واتفق معاهم على موعدك.'},
+ {q:'هل استخدام الموقع بيكلفني حاجة؟',a:'لا، الدليل مجاني تمامًا للمريض. بتدفع سعر الكشف المعلن في العيادة فقط، والموقع لا يحصّل أي مبلغ منك.'},
  {q:'إزاي أعرف المستشفى حكومي ولا خاص؟',a:'كل مستشفى في الدليل مكتوب نوعها: حكومي، خاص، جامعي، أو تأمين صحي. ومن صفحة المستشفيات تقدر تفلتر بالنوع وتشوف الحكومي بس أو الخاص بس.'},
  {q:'البيانات اللي على الموقع دقيقة؟',a:'بنحدّث بيانات الأطباء والجهات الطبية باستمرار من مصادر عامة ومن أصحابها، لكن المواعيد والأسعار ممكن تتغير، فبننصحك تأكد بالهاتف قبل الذهاب خصوصًا في الحالات المهمة.'},
- {q:'أنا طبيب، إزاي أفعّل صفحة عيادتي؟',a:'كلمنا واتساب على 01091505674 وهنفعّل صفحتك. الشهر الأول مجانًا بالكامل، وبعده اشتراك شهري رمزي أو عمولة بسيطة على كل حجز فقط.'},
- {q:'الموقع ده بديل عن الطوارئ؟',a:'لا، الموقع دليل وحجز مواعيد فقط ومش جهة طبية. في الحالات الخطيرة اتصل بالإسعاف على 123 فورًا أو توجه لأقرب قسم طوارئ.'}
-];
-const REVIEWS_POOL=[
- {n:'أحمد م.',t:'دكتور محترم جدًا وبيشرح الحالة بهدوء، والعيادة منظمة والدور ماشي بسرعة.'},
- {n:'منى س.',t:'تجربة ممتازة، التشخيص كان دقيق والعلاج جاب نتيجة من أول أسبوع.'},
- {n:'خالد ع.',t:'بيسمع للمريض كويس ومش بيستعجل، وسعر الكشف مناسب جدًا.'},
- {n:'هبة ر.',t:'حجزت أونلاين ووصلت لقيت دوري جاهز، شكرًا على التنظيم.'},
- {n:'محمود ف.',t:'من أفضل الدكاترة في التخصص ده في المحافظة، أنصح بيه بشدة.'},
- {n:'سارة ن.',t:'تعامل راقي من الدكتور والسكرتارية، والمتابعة بعد الكشف ممتازة.'}
+ {q:'أنا طبيب، إزاي أفعّل صفحة عيادتي؟',a:'كلمنا واتساب على 01091505674 وهنفعّل صفحتك ببياناتك ومواعيدك، والمرضى هيكلموك تليفون أو واتساب على طول. الشهر الأول مجانًا بالكامل، وبعده اشتراك شهري رمزي عشان تظهر في الأول.'},
+ {q:'الموقع ده بديل عن الطوارئ؟',a:'لا، الموقع دليل طبي فقط ومش جهة طبية. في الحالات الخطيرة اتصل بالإسعاف على 123 فورًا أو توجه لأقرب قسم طوارئ.'}
 ];
 
 /* ================= STATE & HELPERS ================= */
@@ -1198,9 +1164,10 @@ const store={
   get(k,d){try{const v=localStorage.getItem('doktorna_'+k);return v?JSON.parse(v):d}catch(e){return d}},
   set(k,v){try{localStorage.setItem('doktorna_'+k,JSON.stringify(v))}catch(e){}}
 };
-let favDocs=store.get('favDocs',[]),favPlaces=store.get('favPlaces',[]),bookings=store.get('bookings',[]);
+let favDocs=store.get('favDocs',[]),favPlaces=store.get('favPlaces',[]);
+try{localStorage.removeItem('doktorna_bookings')}catch(e){}
 let curView='home',curSpec='all',curGender='all',curService=null,curSvcType='all';
-let filt={online:false,open:false};
+let filt={open:false};
 const DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 function fmtH(h){h=((h%24)+24)%24;if(h===0)return'12 منتصف الليل';if(h===12)return'12 ظهرًا';return h<12?h+' صباحًا':(h-12)+' مساءً'}
 function isOpenNow(o){
@@ -1244,14 +1211,14 @@ function docCard(d){
   +'<div class="doc-degree">'+esc(d.degree)+(d.exp?' · خبرة '+arNum(d.exp)+' سنة':'')+'</div></div>'
   +'<button class="fav-btn'+(fav?' on':'')+'" onclick="toggleFavDoc(\''+d.id+'\',event)" aria-label="المفضلة">'+icon('heart')+'</button></div>'
   +'<div class="doc-meta">'+ratingPill(d.rating,d.reviews)+statusPill(d)
-  +(d.online?'<span class="pill online">'+icon('calendar')+'حجز أونلاين</span>':'')+'</div>'
+  +'</div>'
   +'<p class="doc-addr">'+icon('pin')+'<span>'+esc(d.address)+'</span></p>'
   +'<div class="doc-foot">'
   +(d.price!=null
       ?'<div class="price"><small>سعر الكشف</small><b>'+arNum(d.price)+' ج</b></div>'
       :'<div class="price ask"><small>سعر الكشف</small><b>اتصل لمعرفة السعر</b></div>')
   +(d.phone?'<a class="call-btn" href="tel:'+esc(d.phone)+'" aria-label="اتصال">'+icon('phone')+'</a>':'')
-  +'<button class="book-btn" onclick="openDoctor(\''+d.id+'\')">احجز موعد '+icon('arrowL')+'</button>'
+  +'<button class="book-btn" onclick="openDoctor(\''+d.id+'\')">بيانات الدكتور '+icon('arrowL')+'</button>'
   +'</div></article>';
 }
 function placeCard(p){
@@ -1346,7 +1313,6 @@ function go(view){
   document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav===view||(view==='service'&&b.dataset.nav==='services')));
   window.scrollTo({top:0,behavior:'smooth'});
   if(view==='doctors')renderDoctors();
-  if(view==='bookings')renderBookings();
   if(view==='favs')renderFavs();
   if(view==='sos')renderSos();
   observeReveals();
@@ -1355,8 +1321,13 @@ function quickSpec(id){curSpec=id;go('doctors');syncSpecChips()}
 function centerGo(c){$('docCenter').value=c;curSpec='all';go('doctors');syncSpecChips()}
 function heroGo(){
   const q=$('heroSearch').value.trim(),c=$('heroCenter').value;
-  $('docSearch').value=q;$('docCenter').value=c;curSpec='all';go('doctors');syncSpecChips();
+  const sym=symptomSpec(q);
+  $('docCenter').value=c;
+  if(sym){curSpec=sym;$('docSearch').value='';go('doctors');syncSpecChips();
+    toast('عرضنا لك دكاترة '+specOf(sym).name+' — كلّم العيادة على طول');}
+  else{$('docSearch').value=q;curSpec='all';go('doctors');syncSpecChips();}
 }
+function symptomGo(s){$('heroSearch').value=s;heroGo()}
 
 /* ================= DOCTORS ================= */
 function syncSpecChips(){
@@ -1367,20 +1338,20 @@ function setSpec(id){curSpec=id;syncSpecChips();renderDoctors()}
 function setGender(g){curGender=g;document.querySelectorAll('#genderSeg button').forEach(b=>b.classList.toggle('on',b.dataset.g===g));renderDoctors();updateFilterBadge()}
 function toggleSwitch(k){
   filt[k]=!filt[k];
-  $(k==='online'?'swOnline':'swOpen').classList.toggle('on',filt[k]);
+  $('swOpen').classList.toggle('on',filt[k]);
   renderDoctors();updateFilterBadge();
 }
 function toggleFilters(){$('filtersPanel').classList.toggle('open')}
 function clearFilters(){
-  curGender='all';filt={online:false,open:false};
+  curGender='all';filt={open:false};
   $('priceRange').value=1000;$('priceVal').textContent='حتى 1000 ج';
-  $('swOnline').classList.remove('on');$('swOpen').classList.remove('on');
+  $('swOpen').classList.remove('on');
   document.querySelectorAll('#genderSeg button').forEach(b=>b.classList.toggle('on',b.dataset.g==='all'));
   renderDoctors();updateFilterBadge();
 }
 function updateFilterBadge(){
   let n=0;
-  if(filt.online)n++;if(filt.open)n++;
+  if(filt.open)n++;
   if(+$('priceRange').value<1000)n++;
   const b=$('filterBadge');b.textContent=arNum(n);b.style.display=n?'grid':'none';
 }
@@ -1392,9 +1363,8 @@ function renderDoctors(){
     if(center!=='all'&&d.center!==center)return false;
     if(curGender!=='all'&&d.gender!==curGender)return false;
     if(d.price!=null&&d.price>maxPrice)return false;
-    if(filt.online&&!d.online)return false;
     if(filt.open&&isOpenNow(d)!==true)return false;
-    if(q&&!(d.name.includes(q)||specOf(d.spec).name.includes(q)||d.center.includes(q)))return false;
+    if(q&&!(d.name.includes(q)||specOf(d.spec).name.includes(q)||d.center.includes(q)||(symptomSpec(q)&&d.spec===symptomSpec(q))))return false;
     return true;
   });
   const by={
@@ -1416,7 +1386,6 @@ function renderActiveChips(q,center,maxPrice){
   if(center!=='all')chips.push(['center','المركز: '+center]);
   if(curGender!=='all')chips.push(['gender',curGender==='m'?'طبيب':'طبيبة']);
   if(maxPrice<1000)chips.push(['price','الكشف حتى '+arNum(maxPrice)+' ج']);
-  if(filt.online)chips.push(['online','حجز أونلاين متاح']);
   if(filt.open)chips.push(['open','مفتوح الآن']);
   if(q)chips.push(['q','بحث: '+q]);
   $('activeChips').innerHTML=chips.length
@@ -1429,7 +1398,6 @@ function removeFilter(k){
   if(k==='center')$('docCenter').value='all';
   if(k==='gender')setGender('all');
   if(k==='price'){$('priceRange').value=1000;$('priceVal').textContent='حتى 1000 ج'}
-  if(k==='online'&&filt.online)toggleSwitch('online');
   if(k==='open'&&filt.open)toggleSwitch('open');
   if(k==='q')$('docSearch').value='';
   renderDoctors();updateFilterBadge();
@@ -1494,7 +1462,7 @@ function renderSos(){
     :emptyHTML('mortar','لا توجد صيدليات مناوبة مسجلة','جرّب قسم الصيدليات في الخدمات الطبية.');
 }
 
-/* ================= FAVORITES & BOOKINGS LISTS ================= */
+/* ================= FAVORITES ================= */
 function toggleFavDoc(id,ev){
   if(ev)ev.stopPropagation();
   const i=favDocs.indexOf(id);
@@ -1529,42 +1497,20 @@ function renderFavs(){
     (docs.length?'<div class="sec-head" style="margin-bottom:20px"><h2 style="font-size:25px">أطباء محفوظون</h2></div><div class="grid3">'+docs.map(docCard).join('')+'</div>':'')
    +(places.length?'<div class="sec-head" style="margin-bottom:20px"><h2 style="font-size:25px">أماكن طبية محفوظة</h2></div><div class="place-grid" style="padding-bottom:30px">'+places.map(placeCard).join('')+'</div>':'');
 }
-function renderBookings(){
-  if(!bookings.length){
-    $('bookingsList').innerHTML=emptyHTML('calendar','مفيش حجوزات لسه','احجز موعدك عند أي طبيب وهيظهر هنا برقم الحجز وكل التفاصيل.');
-    return;
-  }
-  $('bookingsList').innerHTML=bookings.map((b,i)=>{
-    const d=DOCTORS.find(x=>x.id===b.docId);
-    const dt=new Date(b.dateISO);
-    return '<div class="booking-card"><div class="b-date"><b>'+arNum(dt.getDate())+'</b><small>'+DAYS[dt.getDay()]+'</small></div>'
-      +'<div><h3>'+esc(b.docName)+'</h3>'
-      +'<p>'+esc(b.specName)+' · '+esc(b.center)+' — '+esc(b.timeLabel)+'</p>'
-      +'<p>رقم الحجز: <b>'+esc(b.num)+'</b> · باسم '+esc(b.patient)+'</p></div>'
-      +'<div class="b-actions">'
-      +(d&&d.phone?'<a class="mini-btn" href="tel:'+esc(d.phone)+'">'+icon('phone')+'اتصال بالعيادة</a>':'')
-      +'<a class="mini-btn" href="'+mapLink(b.docName+' '+b.center)+'" target="_blank" rel="noopener">'+icon('pin')+'الاتجاهات</a>'
-      +'<button class="mini-btn danger" onclick="cancelBooking('+i+')">'+icon('x')+'إلغاء الحجز</button>'
-      +'</div></div>';
-  }).join('');
-}
-function cancelBooking(i){
-  if(!confirm('متأكد إنك عايز تلغي الحجز ده؟'))return;
-  bookings.splice(i,1);store.set('bookings',bookings);renderBookings();
-  toast('تم إلغاء الحجز');
-}
 </script>
 <script>
-/* ================= SHEET / PROFILE / BOOKING ================= */
+/* ================= SHEET / PROFILE ================= */
 function openSheet(html){
   $('sheet').innerHTML='<button class="sheet-x" onclick="closeSheet()" aria-label="إغلاق">'+icon('x')+'</button><div class="grab"></div>'+html;
   $('overlay').classList.add('show');document.body.style.overflow='hidden';$('sheet').scrollTop=0;
 }
-function closeSheet(){$('overlay').classList.remove('show');document.body.style.overflow=''}
+function closeSheet(){$('overlay').classList.remove('show');document.body.style.overflow='';
+  if(location.hash.indexOf('#doctor-')===0){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 
 function openDoctor(id){
   const d=DOCTORS.find(x=>x.id===id);if(!d)return;
+  try{history.replaceState(null,'','#doctor-'+d.id)}catch(e){}
   const sp=specOf(d.spec),fav=favDocs.includes(d.id),today=new Date().getDay();
   const hours=DAYS.map((day,i)=>{
     let txt;
@@ -1573,8 +1519,6 @@ function openDoctor(id){
     else txt=fmtH(d.openH)+' — '+fmtH(d.closeH);
     return '<div class="'+(i===today?'today':'')+'"><span>'+day+(i===today?' (اليوم)':'')+'</span><b>'+txt+'</b></div>';
   }).join('');
-  const reviews=[0,1,2].map(k=>REVIEWS_POOL[(docIdNum(d)+k*2)%REVIEWS_POOL.length]);
-  const similar=DOCTORS.filter(x=>x.spec===d.spec&&x.id!==d.id).slice(0,2);
   openSheet(
     '<div class="prof-head"><div class="avatar" style="background:'+d.color+'">'+esc(initials(d.name))+'</div>'
     +'<div><h2>'+esc(d.name)+'</h2>'
@@ -1598,111 +1542,22 @@ function openDoctor(id){
     +'<h3 class="sec">'+icon('user')+'عن الطبيب</h3><p style="color:var(--ink2)">'+esc(d.about)+'</p>'
     +'<h3 class="sec">'+icon('clock')+'مواعيد العيادة</h3><div class="hours-table">'+hours+'</div>'
     +(d.wait?'<p style="color:var(--muted);font-weight:600;margin-top:12px">متوسط الانتظار في العيادة: حوالي '+arNum(d.wait)+' دقيقة</p>':'')
-    +'<h3 class="sec">'+icon('star')+'آراء المرضى</h3>'
-    +reviews.map(r=>'<div class="review"><div class="r-head"><span class="r-av">'+esc(r.n[0])+'</span><b>'+esc(r.n)+'</b><span class="pill rate" style="margin-inline-start:auto">'+icon('star')+'٥</span></div><p>'+esc(r.t)+'</p></div>').join('')
-    +(similar.length?'<h3 class="sec">'+icon('stethoscope')+'أطباء مشابهون</h3><div class="similar">'+similar.map(docCard).join('')+'</div>':'')
-    +'<button class="big-book" onclick="startBooking(\''+d.id+'\')">'+icon('calendar')+'احجز موعد عند '+esc(d.name)+'</button>'
+    +'<div class="prof-cta-row">'
+    +(d.phone?'<a class="prof-cta call" href="tel:'+esc(d.phone)+'">'+icon('phone')+'اتصل بالعيادة</a>'
+             :'<span class="prof-cta disabled">'+icon('phone')+'الرقم غير متاح</span>')
+    +(d.phone&&d.phone.length>=10?'<a class="prof-cta wa" href="https://wa.me/2'+esc(d.phone)+'" target="_blank" rel="noopener">'+icon('whatsapp')+'واتساب العيادة</a>'
+             :'<span class="prof-cta disabled">'+icon('whatsapp')+'واتساب غير متاح</span>')
+    +'</div>'
+    +'<p class="prof-note">كلّم العيادة على طول واتفق معاهم على موعدك — الدفع في العيادة بسعر الكشف فقط.</p>'
   );
 }
-function docIdNum(d){return parseInt(d.id.replace('doc',''),10)||0}
 function shareDoctor(id){
-  const d=DOCTORS.find(x=>x.id===id);
-  const text=d.name+' — '+specOf(d.spec).name+' في '+d.center+' | دكتورنا كفر الشيخ '+location.href;
-  if(navigator.share){navigator.share({title:'دكتورنا كفر الشيخ',text}).catch(()=>{})}
-  else if(navigator.clipboard){navigator.clipboard.writeText(text);toast('اتنسخ رابط المشاركة')}
+  const d=DOCTORS.find(x=>x.id===id);if(!d)return;
+  const url=(location.origin&&location.origin!=='null'?location.origin:'')+location.pathname+'#doctor-'+d.id;
+  const text=d.name+' — '+specOf(d.spec).name+' في '+d.center+' | دكتورنا كفر الشيخ';
+  if(navigator.share){navigator.share({title:'دكتورنا كفر الشيخ',text:text,url:url}).catch(()=>{})}
+  else if(navigator.clipboard){navigator.clipboard.writeText(url);toast('اتنسخ لينك صفحة الدكتور')}
   else toast('المشاركة غير متاحة على جهازك');
-}
-
-let bk={doc:null,dateISO:null,timeLabel:null};
-function startBooking(id){
-  bk={doc:DOCTORS.find(x=>x.id===id),dateISO:null,timeLabel:null};
-  bookingStep1();
-}
-function stepsBar(n){return '<div class="steps-bar">'+[1,2,3].map(i=>'<i class="'+(i<=n?'on':'')+'"></i>').join('')+'</div>'}
-function bookingStep1(){
-  const d=bk.doc;
-  const days=[];
-  for(let i=0;i<7;i++){
-    const dt=new Date();dt.setDate(dt.getDate()+i);
-    const off=d.offDay!=null&&dt.getDay()===d.offDay;
-    days.push({iso:dt.toISOString().slice(0,10),day:DAYS[dt.getDay()],num:dt.getDate(),off,
-      label:i===0?'النهارده':i===1?'بكره':DAYS[dt.getDay()]});
-  }
-  if(!bk.dateISO||days.find(x=>x.iso===bk.dateISO&&x.off)){
-    const first=days.find(x=>!x.off);bk.dateISO=first?first.iso:days[0].iso;
-  }
-  const startH=d.openH==null?14:d.openH,endH=d.closeH==null?21:d.closeH;
-  const slots=[];
-  for(let h=startH;h<endH;h++){slots.push(fmtH(h));slots.push(fmtH(h)+' ونص')}
-  openSheet(
-    '<h2 style="font-size:24px;font-weight:700">حجز موعد</h2>'
-    +'<p style="color:var(--ink2);margin:6px 0 18px">'+esc(d.name)+' — '+esc(specOf(d.spec).name)+' · '+esc(d.center)+'</p>'
-    +stepsBar(1)
-    +'<h3 class="sec" style="margin-top:0">'+icon('calendar')+'اختر اليوم</h3>'
-    +'<div class="day-row">'+days.map(x=>
-      '<button class="day-btn'+(bk.dateISO===x.iso?' on':'')+'" '+(x.off?'disabled':'')+' onclick="pickDay(\''+x.iso+'\')"><small>'+x.label+'</small><b>'+arNum(x.num)+'</b><small>'+(x.off?'إجازة':'متاح')+'</small></button>').join('')
-    +'</div>'
-    +'<h3 class="sec">'+icon('clock')+'اختر الساعة</h3>'
-    +'<div class="slot-grid">'+slots.map((s,i)=>{
-        const taken=((docIdNum(d)+i*3+bk.dateISO.length)%5===0);
-        return '<button class="slot'+(bk.timeLabel===s?' on':'')+'" '+(taken?'disabled':'')+' onclick="pickSlot(this,\''+s+'\')">'+s+'</button>';
-      }).join('')
-    +'</div>'
-    +'<button class="big-book" onclick="bookingStep2()">التالي: بياناتك '+icon('arrowL')+'</button>'
-    +'<button class="btn-ghost" style="width:100%;margin-top:11px" onclick="openDoctor(\''+d.id+'\')">رجوع لصفحة الطبيب</button>'
-  );
-}
-function pickDay(iso){bk.dateISO=iso;bk.timeLabel=null;bookingStep1()}
-function pickSlot(el,label){
-  bk.timeLabel=label;
-  document.querySelectorAll('.slot').forEach(s=>s.classList.remove('on'));
-  el.classList.add('on');
-}
-function bookingStep2(){
-  if(!bk.timeLabel){toast('اختر ساعة الموعد الأول');return}
-  const d=bk.doc,dt=new Date(bk.dateISO);
-  openSheet(
-    '<h2 style="font-size:24px;font-weight:700">بيانات الحجز</h2>'
-    +'<p style="color:var(--ink2);margin:6px 0 18px">'+esc(d.name)+' — '+DAYS[dt.getDay()]+' '+arNum(dt.getDate())+' · '+esc(bk.timeLabel)+'</p>'
-    +stepsBar(2)
-    +'<div class="field"><label>اسم المريض بالكامل</label><input id="bkName" placeholder="مثال: أحمد محمد علي" autocomplete="name"><p class="err" id="bkNameErr">اكتب اسم المريض</p></div>'
-    +'<div class="field"><label>رقم الموبايل</label><input id="bkPhone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel"><p class="err" id="bkPhoneErr">اكتب رقم موبايل صحيح (11 رقم يبدأ بـ 01)</p></div>'
-    +'<div class="field"><label>نوع الكشف</label><select id="bkType"><option>كشف جديد</option><option>استشارة / متابعة</option><option>كشف مستعجل</option></select></div>'
-    +'<div class="field"><label>ملاحظات للعيادة (اختياري)</label><textarea id="bkNotes" rows="2" placeholder="أي معلومة تحب العيادة تعرفها قبل الكشف"></textarea></div>'
-    +'<button class="big-book" onclick="confirmBooking()">'+icon('checkCircle')+'تأكيد الحجز</button>'
-    +'<button class="btn-ghost" style="width:100%;margin-top:11px" onclick="bookingStep1()">رجوع لاختيار الموعد</button>'
-    +'<p style="color:var(--muted);font-size:13.5px;text-align:center;margin-top:15px;font-weight:600">الحجز مجاني — الدفع في العيادة بسعر الكشف فقط</p>'
-  );
-}
-function confirmBooking(){
-  const name=$('bkName').value.trim(),phone=$('bkPhone').value.replace(/[\s-]/g,'');
-  let ok=true;
-  $('bkNameErr').style.display=name.length>=3?'none':'block';if(name.length<3)ok=false;
-  const phoneOk=/^01[0125]\d{8}$/.test(phone);
-  $('bkPhoneErr').style.display=phoneOk?'none':'block';if(!phoneOk)ok=false;
-  if(!ok)return;
-  const d=bk.doc,dt=new Date(bk.dateISO);
-  const num='DK-'+Math.random().toString(36).slice(2,8).toUpperCase();
-  const booking={num,docId:d.id,docName:d.name,specName:specOf(d.spec).name,center:d.center,
-    dateISO:bk.dateISO,timeLabel:bk.timeLabel,patient:name,phone,
-    type:$('bkType').value,notes:$('bkNotes').value.trim(),price:d.price};
-  bookings.unshift(booking);store.set('bookings',bookings);
-  openSheet(
-    '<div class="confirm-box"><div class="confirm-ic">'+icon('check')+'</div>'
-    +'<h2 style="font-size:26px;font-weight:700">تم الحجز بنجاح</h2>'
-    +'<p style="color:var(--ink2);margin-top:8px">احتفظ برقم الحجز وقدمه في العيادة عند الوصول</p>'
-    +'<div class="confirm-num">'+num+'</div>'
-    +'<div class="summary-box">'
-    +'<div><span>الطبيب</span><b>'+esc(d.name)+'</b></div>'
-    +'<div><span>التخصص</span><b>'+esc(specOf(d.spec).name)+'</b></div>'
-    +'<div><span>الموعد</span><b>'+DAYS[dt.getDay()]+' '+arNum(dt.getDate())+' — '+esc(bk.timeLabel)+'</b></div>'
-    +'<div><span>العنوان</span><b>'+esc(d.address)+'</b></div>'
-    +'<div><span>سعر الكشف</span><b>'+(d.price!=null?arNum(d.price)+' جنيه (يدفع في العيادة)':'اتصل بالعيادة لمعرفة السعر')+'</b></div>'
-    +'</div>'
-    +'<button class="big-book" onclick="closeSheet();go(\'bookings\')">شوف حجوزاتي</button>'
-    +'<button class="btn-ghost" style="width:100%;margin-top:11px" onclick="closeSheet()">تمام، شكرًا</button>'
-    +'</div>'
-  );
 }
 
 /* ================= INFO SHEETS ================= */
@@ -1710,21 +1565,84 @@ function showHow(){
   openSheet('<h2 style="font-size:24px;font-weight:700;margin-bottom:16px">طريقة الاستخدام</h2>'
    +'<div class="stack" style="padding:0">'
    +'<div class="step"><div class="s-ic">'+icon('search')+'</div><h3>١. دوّر</h3><p>ابحث باسم الطبيب أو التخصص، وفلتر بالمركز وسعر الكشف وطبيب أو طبيبة، أو شوف مين فاتح دلوقتي.</p></div>'
-   +'<div class="step"><div class="s-ic">'+icon('calendar')+'</div><h3>٢. احجز</h3><p>افتح صفحة الطبيب واضغط «احجز موعد»، اختر اليوم والساعة واكتب اسمك ورقمك. هيظهر لك رقم حجز.</p></div>'
-   +'<div class="step"><div class="s-ic">'+icon('checkCircle')+'</div><h3>٣. روح على دورك</h3><p>قدم رقم الحجز في العيادة وادفع سعر الكشف هناك فقط. حجوزاتك ومفضلتك محفوظة على جهازك.</p></div>'
+   +'<div class="step"><div class="s-ic">'+icon('phone')+'</div><h3>٢. كلّم العيادة</h3><p>افتح صفحة الطبيب واضغط اتصال أو واتساب، واتفق مع العيادة على موعدك واسأل عن سعر الكشف.</p></div>'
+   +'<div class="step"><div class="s-ic">'+icon('pin')+'</div><h3>٣. روح في موعدك</h3><p>العنوان وزر الاتجاهات في صفحة الطبيب، وادفع سعر الكشف في العيادة فقط. مفضلتك محفوظة على جهازك.</p></div>'
    +'</div>');
 }
 function showPrivacy(){
   openSheet('<h2 style="font-size:24px;font-weight:700;margin-bottom:14px">سياسة الخصوصية</h2>'
-   +'<p style="color:var(--ink2);margin-bottom:12px">حجوزاتك وقائمة المفضلة بتتحفظ محليًا على جهازك فقط، والموقع لا ينشئ لك حسابًا ولا يجمع بياناتك الشخصية على خوادم خارجية.</p>'
+   +'<p style="color:var(--ink2);margin-bottom:12px">قائمة المفضلة بتتحفظ محليًا على جهازك فقط، والموقع لا ينشئ لك حسابًا ولا يجمع بياناتك الشخصية على خوادم خارجية.</p>'
    +'<p style="color:var(--ink2);margin-bottom:12px">بيانات الأطباء والجهات الطبية مجمعة من مصادر عامة ومن أصحابها، وقد تتغير؛ ننصح بالتأكد بالهاتف قبل الذهاب.</p>'
    +'<p style="color:var(--ink2)">للاستفسار أو طلب تعديل بيانات جهة طبية، كلمنا واتساب على 01091505674.</p>');
 }
 function showTerms(){
   openSheet('<h2 style="font-size:24px;font-weight:700;margin-bottom:14px">شروط الاستخدام</h2>'
-   +'<p style="color:var(--ink2);margin-bottom:12px">«دكتورنا كفر الشيخ» دليل ووسيط بحث وحجز مواعيد فقط، وليس جهة طبية ولا يقدم تشخيصًا أو علاجًا. الكشف والتشخيص والأسعار والمواعيد الفعلية مسؤولية الطبيب أو الجهة الطبية.</p>'
-   +'<p style="color:var(--ink2);margin-bottom:12px">الحجز مجاني للمريض وتدفع قيمة الكشف في العيادة. اكتب اسمك ورقمك الحقيقيين، وألغِ الحجز من «حجوزاتي» لو مش هتقدر تحضر.</p>'
+   +'<p style="color:var(--ink2);margin-bottom:12px">«دكتورنا كفر الشيخ» دليل طبي للبحث عن الأطباء والجهات الطبية فقط، وليس جهة طبية ولا يقدم تشخيصًا أو علاجًا. الكشف والتشخيص والأسعار والمواعيد الفعلية مسؤولية الطبيب أو الجهة الطبية.</p>'
+   +'<p style="color:var(--ink2);margin-bottom:12px">التواصل والاتفاق على المواعيد بيتم مباشرة بينك وبين العيادة بالتليفون أو الواتساب، وتدفع قيمة الكشف في العيادة فقط.</p>'
    +'<p style="color:var(--ink2)">الموقع غير مخصص للطوارئ — في الحالات الخطيرة اتصل بالإسعاف على 123 فورًا.</p>');
+}
+
+
+/* ================= SYMPTOM SEARCH & NEAREST CENTER ================= */
+const SYMPTOMS=[
+ ['dental',['وجع ضرس','ضرس','أسنان','اسنان','سنة','لثة','تقويم','زراعة','حشو']],
+ ['neuro',['صداع','دوخة','دوار','تنميل','أعصاب','اعصاب','صرع','رعشة','ذاكرة','شلل']],
+ ['chest',['كحة','سعال','ضيق نفس','صدر','ربو','حساسية صدر','بلغم']],
+ ['cardio',['وجع قلب','قلب','خفقان','ضغط','شرايين','قسطرة','دعامة']],
+ ['eye',['نظر','عين','عيون','ليزك','مياه بيضاء','رؤية','شبكية']],
+ ['ent',['أذن','اذن','سمع','زور','حلق','لوز','جيوب أنفية','أنف','انف','طنين']],
+ ['derma',['جلد','حساسية جلد','حساسية','شعر','بشرة','حب شباب','أكزيما','اكزيما','صدفية','تساقط']],
+ ['ortho',['عضم','عظام','مفاصل','ظهر','ركبة','كسور','كسر','غضروف','عمود فقري','كتف']],
+ ['obgyn',['حمل','ولادة','نسا','نساء','توليد','دورة','عقم','حقن مجهري']],
+ ['peds',['طفل','أطفال','اطفال','سخونية طفل','حديثي الولادة','رضيع','تطعيم']],
+ ['internal',['بطن','معدة','قولون','كبد','حموضة','إسهال','اسهال','قيء','ترجيع']],
+ ['endo',['سكر','غدة','غدد','درقية','هرمون']],
+ ['kidney',['كلى','غسيل كلى','حصوات كلى']],
+ ['uro',['بول','مسالك','بروستاتا','حصوة','مثانة']],
+ ['psych',['نفسية','اكتئاب','قلق','توتر','أرق','ارق','وسواس','إدمان','ادمان']],
+ ['nutrition',['وزن','تخسيس','سمنة','رجيم','نحافة','تغذية']],
+ ['surgery',['جراحة','فتق','مرارة','زايدة','بواسير','سمنة مفرطة']],
+ ['onco',['ورم','أورام','اورام','سرطان','كيماوي']],
+ ['plastic',['تجميل','بوتوكس','فيلر','شد وجه']],
+ ['vascular',['دوالي','أوعية','اوعية','جلطة','قدم سكري']],
+ ['physio',['علاج طبيعي','تأهيل','تاهيل','شد عضلي','تيبس']],
+ ['family',['طب أسرة','طب اسرة','كشف عام','فحص شامل']]
+];
+function symptomSpec(q){
+  if(!q)return null;
+  const t=String(q).trim();
+  for(const pair of SYMPTOMS){
+    for(const w of pair[1]){if(t.indexOf(w)>=0)return pair[0]}
+  }
+  return null;
+}
+const CENTER_COORDS={
+ 'كفر الشيخ':[31.1107,30.9388],'دسوق':[31.1350,30.6440],'فوه':[31.2130,30.5660],
+ 'مطوبس':[31.2970,30.5160],'بلطيم':[31.5540,31.0930],'الحامول':[31.1900,31.1700],
+ 'بيلا':[31.1730,31.2300],'الرياض':[31.0830,31.1830],'سيدي سالم':[31.2000,30.7830],
+ 'قلين':[31.0330,30.8500]
+};
+function nearestCenter(){
+  if(!navigator.geolocation){toast('المتصفح مش بيدعم تحديد الموقع — اختار مركزك يدويًا');return}
+  toast('بنحدد موقعك…');
+  navigator.geolocation.getCurrentPosition(function(pos){
+    const la=pos.coords.latitude,lo=pos.coords.longitude;
+    let best=null,bd=1e18;
+    for(const c in CENTER_COORDS){
+      const p=CENTER_COORDS[c],d=(la-p[0])*(la-p[0])+(lo-p[1])*(lo-p[1]);
+      if(d<bd){bd=d;best=c}
+    }
+    if(!best){toast('معرفناش نحدد أقرب مركز — اختار مركزك يدويًا');return}
+    $('heroCenter').value=best;$('docCenter').value=best;$('svcCenter').value=best;
+    curSpec='all';go('doctors');syncSpecChips();
+    toast('أقرب مركز ليك: '+best+' — عرضنا لك دكاترته');
+  },function(){
+    toast('مش قادرين نحدد موقعك — فعّل الموقع أو اختار مركزك يدويًا');
+  },{timeout:8000,maximumAge:300000});
+}
+function openDoctorFromHash(){
+  const m=location.hash.match(/^#doctor-(doc\d+)$/);
+  if(m)openDoctor(m[1]);
 }
 
 /* ================= THEME & INIT ================= */
@@ -1767,6 +1685,8 @@ function init(){
   window.addEventListener('scroll',()=>{
     $('siteHeader').classList.toggle('scrolled',window.scrollY>24);
   },{passive:true});
+  window.addEventListener('hashchange',openDoctorFromHash);
+  openDoctorFromHash();
 }
 init();
 </script>
