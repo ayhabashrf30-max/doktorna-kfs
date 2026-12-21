@@ -116,8 +116,8 @@ html.dark .icon-btn{color:var(--gold2)}
 .hstat b{font-family:var(--font-h);font-size:27px;font-weight:700;color:var(--gold2);display:block;line-height:1.2}
 .hstat span{font-size:13px;color:#B9C9E6;font-weight:500}
 .hero-visual{position:relative;max-width:520px;width:100%;margin-inline:auto}
-.arch{border-radius:190px 190px 26px 26px;overflow:hidden;border:3px solid rgba(227,197,101,.75);box-shadow:0 34px 64px rgba(2,10,30,.5);aspect-ratio:4/3.15;background:var(--navy2)}
-.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 26%}
+.arch{border-radius:190px 190px 26px 26px;overflow:hidden;border:3px solid rgba(227,197,101,.75);box-shadow:0 34px 64px rgba(2,10,30,.5);aspect-ratio:4/3.55;background:var(--navy2)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 58%}
 .hero-badge{position:absolute;bottom:16px;inset-inline:16px;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.96);color:var(--navy);border-radius:16px;padding:12px 16px;box-shadow:var(--shadow-lg);text-align:start;width:calc(100% - 32px)}
 .hero-badge .fc-ic{width:44px;height:44px;flex:none;border-radius:13px;background:var(--navy);color:var(--gold2);display:grid;place-items:center}
 .hero-badge b{font-family:var(--font-h);font-size:15px;display:block;line-height:1.35}
@@ -132,7 +132,7 @@ html.dark .icon-btn{color:var(--gold2)}
 }
 @media(min-width:1024px){
   .hero-grid{grid-template-columns:1.08fr .92fr;align-items:center;padding:66px 0 72px;gap:52px}
-  .arch{aspect-ratio:4/4.35}
+  .arch{aspect-ratio:4/4.5}
   .hero-visual{max-width:470px}
 }
 
@@ -259,8 +259,8 @@ html.dark .b-count{color:var(--gold2)}
 .bento-tile.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .bento-tile.photo .ph-grad{position:absolute;inset:0;background:linear-gradient(to top,rgba(6,18,44,.88) 8%,rgba(6,18,44,.25) 55%,transparent)}
 .bento-tile.photo .ph-txt{position:relative;margin-top:auto;padding:18px;display:block}
-.bento-tile.photo b{color:#fff;font-size:18px}
-.bento-tile.photo small{color:#D9E4F6}
+.bento-tile.photo b{color:#fff;font-size:18px;display:block;line-height:1.4}
+.bento-tile.photo small{color:#D9E4F6;display:block;margin-top:3px;line-height:1.55}
 .bento-tile.photo .b-count{background:rgba(255,255,255,.92);color:var(--navy);border:none;z-index:2}
 @media(min-width:1024px){
   .bento{grid-template-columns:repeat(4,1fr);gap:16px}
@@ -938,15 +938,15 @@ const SPECS=[
 ];
 const specOf=id=>SPECS.find(s=>s.id===id)||SPECS[0];
 const SERVICE_CATS=[
- {id:'hospitals',name:'المستشفيات',icon:'hospital',desc:'حكومية وخاصة وجامعية وتأمين صحي — وطوارئ ٢٤ ساعة',c:'#14509E'},
+ {id:'hospitals',name:'المستشفيات',icon:'hospital',desc:'حكومية وخاصة وجامعية وتأمين صحي — وطوارئ ٢٤ ساعة',c:'#14509E',photo:'img/hospital.webp'},
  {id:'pharmacies',name:'الصيدليات',icon:'mortar',desc:'صيدليات ومناوبات ليلية وخدمة ٢٤ ساعة',c:'#1B6B8A',photo:'img/pharmacy.webp'},
  {id:'labs',name:'معامل التحاليل',icon:'flask',desc:'تحاليل طبية وسحب عينات من المنزل',c:'#4A4E9E',photo:'img/lab.webp'},
- {id:'radiology',name:'مراكز الأشعة',icon:'scan',desc:'أشعة سينية ورنين ومقطعية وسونار',c:'#2563B8'},
- {id:'nurseries',name:'حضانات الأطفال',icon:'cradle',desc:'حضانات ورعاية حديثي الولادة والمبتسرين',c:'#B23A5E'},
- {id:'centers',name:'المراكز الطبية',icon:'buildings',desc:'مجمعات عيادات ومراكز تخصصية',c:'#1F6F8B'},
- {id:'nursing',name:'تمريض منزلي',icon:'homeCare',desc:'رعاية وتمريض وعلاج بالمنزل',c:'#B85A2E'},
- {id:'physio',name:'العلاج الطبيعي',icon:'physio',desc:'تأهيل وعلاج طبيعي وتخسيس',c:'#B87A1E'},
- {id:'speech',name:'التخاطب وتنمية المهارات',icon:'speech',desc:'تخاطب وتعديل سلوك وتنمية مهارات',c:'#5A4E9E'}
+ {id:'radiology',name:'مراكز الأشعة',icon:'scan',desc:'أشعة سينية ورنين ومقطعية وسونار',c:'#2563B8',photo:'img/radiology.webp'},
+ {id:'nurseries',name:'حضانات الأطفال',icon:'cradle',desc:'حضانات ورعاية حديثي الولادة والمبتسرين',c:'#B23A5E',photo:'img/nursery.webp'},
+ {id:'centers',name:'المراكز الطبية',icon:'buildings',desc:'مجمعات عيادات ومراكز تخصصية',c:'#1F6F8B',photo:'img/center.webp'},
+ {id:'nursing',name:'تمريض منزلي',icon:'homeCare',desc:'رعاية وتمريض وعلاج بالمنزل',c:'#B85A2E',photo:'img/nursing.webp'},
+ {id:'physio',name:'العلاج الطبيعي',icon:'physio',desc:'تأهيل وعلاج طبيعي وتخسيس',c:'#B87A1E',photo:'img/physio.webp'},
+ {id:'speech',name:'التخاطب وتنمية المهارات',icon:'speech',desc:'تخاطب وتعديل سلوك وتنمية مهارات',c:'#5A4E9E',photo:'img/speech.webp'}
 ];
 const catOf=id=>SERVICE_CATS.find(c=>c.id===id)||SERVICE_CATS[0];
 
