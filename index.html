@@ -543,6 +543,42 @@ html.dark .hours-table>div.today span,html.dark .hours-table>div.today b{color:v
 .prof-cta.disabled{background:var(--soft2);color:var(--muted);box-shadow:none;cursor:default}
 .prof-cta.disabled:hover{transform:none}
 .prof-note{margin-top:14px;color:var(--muted);font-weight:600;font-size:13.5px;text-align:center}
+
+/* ===== v8: professional doctor card ===== */
+.doc-card{padding:16px;border-radius:20px;box-shadow:0 8px 24px rgba(10,31,68,.07)}
+.doc-card::before{opacity:1;height:3px}
+.doc-top{gap:12px;align-items:center}
+.doc-card .avatar{width:56px;height:56px;border-radius:50%;font-size:19px;box-shadow:0 0 0 2px var(--gold),0 8px 16px rgba(10,31,68,.18)}
+.doc-info{flex:1 1 auto;min-width:0}
+.doc-top h3{padding-inline-end:0;font-size:17.5px;font-weight:800;line-height:1.4;word-break:normal;overflow-wrap:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.doc-spec{font-size:13.5px;margin-top:1px}
+.doc-degree{font-size:12.5px}
+.doc-card .fav-btn{align-self:flex-start;width:36px;height:36px;border-radius:50%}
+.doc-meta{margin-top:12px}
+.doc-addr{margin-top:10px;line-height:1.6}
+.doc-addr span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.doc-foot{padding-top:13px;border-top:1px dashed var(--line);margin-top:14px}
+.doc-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.act-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:46px;border-radius:13px;font-family:var(--font-h);font-weight:700;font-size:14px;transition:.25s;white-space:nowrap}
+.act-btn svg.ic{width:17px;height:17px;flex:none}
+.act-btn.call{background:var(--navy);color:#fff;box-shadow:0 8px 16px rgba(10,31,68,.22)}
+.act-btn.call:hover{background:var(--navy3)}
+.act-btn.wa{background:#1FA855;color:#fff;box-shadow:0 8px 16px rgba(31,168,85,.25)}
+.act-btn.wa:hover{background:#178a45}
+.act-btn.map{background:var(--card);color:var(--navy);border:1.5px solid var(--gold)}
+html.dark .act-btn.map{color:var(--gold2)}
+.act-btn.map:hover{background:#FBF3DC}
+html.dark .act-btn.map:hover{background:#3A2F0E}
+.details-btn{margin-top:9px;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:42px;border-radius:13px;border:1.5px solid var(--line);background:var(--soft2);color:var(--navy);font-family:var(--font-h);font-weight:700;font-size:13.5px;transition:.25s}
+html.dark .details-btn{color:var(--gold2)}
+.details-btn svg.ic{width:15px;height:15px;color:var(--gold-deep)}
+html.dark .details-btn svg.ic{color:var(--gold2)}
+.details-btn:hover{border-color:var(--gold)}
+.prof-info{flex:1 1 auto;min-width:0}
+.prof-head h2{word-break:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.place-head>div{min-width:0;flex:1 1 auto}
+.place-head h3{padding-inline-end:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:normal}
+@media(max-width:430px){.doc-top h3{font-size:17px}.act-btn{font-size:13.5px}}
 </style>
 </head>
 <body>
@@ -1181,7 +1217,7 @@ function docCard(d){
   const fav=favDocs.includes(d.id),sp=specOf(d.spec);
   return '<article class="doc-card">'
   +'<div class="doc-top"><div class="avatar" style="background:'+d.color+'">'+esc(initials(d.name))+(isOpenNow(d)===true||d.h24?'<span class="on-dot"></span>':'')+'</div>'
-  +'<div><h3>'+esc(d.name)+'</h3>'
+  +'<div class="doc-info"><h3>'+esc(d.name)+'</h3>'
   +'<span class="doc-spec" style="color:'+sp.c+'">'+icon(sp.icon)+esc(sp.name)+'</span>'
   +'<div class="doc-degree">'+esc(d.degree)+(d.exp?' · خبرة '+arNum(d.exp)+' سنة':'')+'</div></div>'
   +'<button class="fav-btn'+(fav?' on':'')+'" onclick="toggleFavDoc(\''+d.id+'\',event)" aria-label="المفضلة">'+icon('heart')+'</button></div>'
@@ -1191,11 +1227,14 @@ function docCard(d){
   +(d.price!=null
       ?'<div class="price"><small>سعر الكشف</small><b>'+arNum(d.price)+' ج</b></div>'
       :'<div class="price ask"><small>سعر الكشف</small><b>اتصل لمعرفة السعر</b></div>')
-  +'<a class="call-btn" href="tel:'+esc(d.phone)+'" aria-label="اتصال بالعيادة">'+icon('phone')+'</a>'
-  +'<a class="call-btn wa" href="https://wa.me/2'+esc(d.whatsapp)+'" target="_blank" rel="noopener" aria-label="واتساب العيادة">'+icon('whatsapp')+'</a>'
-  +'<a class="call-btn map" href="'+mapLink(d.name+' '+d.address+' '+d.center)+'" target="_blank" rel="noopener" aria-label="اتجاهات العيادة">'+icon('pin')+'</a>'
-  +'<button class="book-btn" onclick="openDoctor(\''+d.id+'\')">بيانات الدكتور '+icon('arrowL')+'</button>'
-  +'</div></article>';
+  +'</div>'
+  +'<div class="doc-actions">'
+  +'<a class="act-btn call" href="tel:'+esc(d.phone)+'">'+icon('phone')+'اتصال</a>'
+  +'<a class="act-btn wa" href="https://wa.me/2'+esc(d.whatsapp)+'" target="_blank" rel="noopener">'+icon('whatsapp')+'واتساب</a>'
+  +'<a class="act-btn map" href="'+mapLink(d.name+' '+d.address+' '+d.center)+'" target="_blank" rel="noopener">'+icon('pin')+'الاتجاهات</a>'
+  +'</div>'
+  +'<button class="details-btn" onclick="openDoctor(\''+d.id+'\')">بيانات الدكتور والمواعيد '+icon('arrowL')+'</button>'
+  +'</article>';
 }
 function placeCard(p){
   const fav=favPlaces.includes(p.id),cat=catOf(p.cat);
@@ -1494,7 +1533,7 @@ function openDoctor(id){
   }).join('');
   openSheet(
     '<div class="prof-head"><div class="avatar" style="background:'+d.color+'">'+esc(initials(d.name))+'</div>'
-    +'<div><h2>'+esc(d.name)+'</h2>'
+    +'<div class="prof-info"><h2>'+esc(d.name)+'</h2>'
     +'<span class="doc-spec" style="color:'+sp.c+'">'+icon(sp.icon)+esc(sp.name)+' — '+esc(d.degree)+'</span>'
     +'<div class="doc-meta">'+statusPill(d)
     +(d.price!=null?'<span class="pill">'+icon('wallet')+'الكشف '+arNum(d.price)+' ج</span>'
