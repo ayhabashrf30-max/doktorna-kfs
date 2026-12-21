@@ -1179,7 +1179,7 @@ function typePillClass(t){
 }
 function docCard(d){
   const fav=favDocs.includes(d.id),sp=specOf(d.spec);
-  return '<article class="doc-card">'+(d.real?'<span class="real-badge">بيانات موثقة</span>':'')
+  return '<article class="doc-card">'
   +'<div class="doc-top"><div class="avatar" style="background:'+d.color+'">'+esc(initials(d.name))+(isOpenNow(d)===true||d.h24?'<span class="on-dot"></span>':'')+'</div>'
   +'<div><h3>'+esc(d.name)+'</h3>'
   +'<span class="doc-spec" style="color:'+sp.c+'">'+icon(sp.icon)+esc(sp.name)+'</span>'
@@ -1199,7 +1199,7 @@ function docCard(d){
 }
 function placeCard(p){
   const fav=favPlaces.includes(p.id),cat=catOf(p.cat);
-  return '<article class="place-card" style="--tile-c:'+cat.c+'">'+(p.real?'<span class="real-badge">بيانات موثقة</span>':'')
+  return '<article class="place-card" style="--tile-c:'+cat.c+'">'
   +'<div class="place-head"><div class="place-ic">'+icon(cat.icon)+'</div>'
   +'<div><h3>'+esc(p.name)+'</h3><span class="place-type">'+esc(p.center)+'</span></div>'
   +'<button class="fav-btn'+(fav?' on':'')+'" onclick="toggleFavPlace(\''+p.id+'\',event)" aria-label="المفضلة">'+icon('heart')+'</button></div>'
@@ -1231,7 +1231,7 @@ function renderHome(){
     '<div class="faq" id="faq'+i+'"><button onclick="toggleFaq('+i+')">'+f.q+icon('chevD')+'</button><div class="a"><p>'+f.a+'</p></div></div>').join('');
   const duty=PLACES.filter(p=>p.cat==='pharmacies'&&p.duty).length;
   $('dutyHint').textContent=arNum(duty)+' صيدلية شغالة دلوقتي';
-  $('sampleNote').innerHTML='<b>ملحوظة عن البيانات:</b> الأطباء المعروضون ('+arNum(realDocs)+') كلهم ببيانات تواصل كاملة: رقم موبايل للاتصال والواتساب وعنوان بزرار اتجاهات — ومش بنعرض أي طبيب بياناته ناقصة. الجهات الطبية الموثقة '+arNum(realPlaces)+' جهة'+(samplePlaces?'، وباقي مداخل بعض الخدمات ('+arNum(samplePlaces)+') بيانات تجريبية لاستكمال العرض لحين اعتمادها رسميًا':'')+'. الأسعار والمواعيد قد تتغير — تأكد بالهاتف قبل الذهاب.';
+  $('sampleNote').innerHTML='<b>ملحوظة عن البيانات:</b> الأطباء المعروضون ('+arNum(realDocs)+') كلهم ببيانات تواصل كاملة: رقم موبايل للاتصال والواتساب وعنوان بزرار اتجاهات — ومش بنعرض أي طبيب بياناته ناقصة. الجهات الطبية '+arNum(realPlaces)+' جهة'+(samplePlaces?'، وباقي مداخل بعض الخدمات ('+arNum(samplePlaces)+') بيانات تجريبية لاستكمال العرض لحين اعتمادها رسميًا':'')+'. الأسعار والمواعيد قد تتغير — تأكد بالهاتف قبل الذهاب.';
 }
 let specsOpen=false;
 function renderSpecs(open){
@@ -1500,7 +1500,7 @@ function openDoctor(id){
     +(d.price!=null?'<span class="pill">'+icon('wallet')+'الكشف '+arNum(d.price)+' ج</span>'
                    :'<span class="pill">'+icon('wallet')+'اتصل لمعرفة سعر الكشف</span>')
     +(d.exp?'<span class="pill">'+icon('shield')+'خبرة '+arNum(d.exp)+' سنة</span>':'')
-    +(d.real?'<span class="pill type-ins">'+icon('checkCircle')+'بيانات موثقة</span>':'')
+    
     +'</div></div></div>'
     +'<p class="doc-addr" style="margin-top:18px">'+icon('pin')+'<span>'+esc(d.address)+'، '+esc(d.center)+'</span></p>'
     +'<p class="doc-addr">'+icon('phone')+'<span>تليفون وواتساب العيادة: <b dir="ltr">'+esc(d.phone)+'</b></span></p>'
