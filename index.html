@@ -544,11 +544,8 @@ html.dark .guide-steps .now{color:var(--gold2)}
 .hours-table>div.today span,.hours-table>div.today b{color:#6E5608}
 html.dark .hours-table>div.today{background:#3A2F0E}
 html.dark .hours-table>div.today span,html.dark .hours-table>div.today b{color:var(--gold2)}
-/* v5: symptom chips + nearest + profile CTA */
-.sym-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
-.sym-label{color:var(--gold2);font-weight:700;font-size:14px}
-.sym-chip{border:1.5px solid rgba(227,197,101,.55);color:#fff;background:rgba(255,255,255,.07);border-radius:99px;padding:8px 15px;font-weight:700;font-size:14px;min-height:40px;transition:.25s;font-family:inherit;cursor:pointer}
-.sym-chip:hover{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+/* nearest + profile CTA */
+.hero-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
 .nearest-btn{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--gold);color:var(--navy);background:var(--gold-grad);border-radius:99px;padding:8px 16px;font-weight:800;font-size:14px;min-height:40px;transition:.25s;font-family:inherit;cursor:pointer}
 .nearest-btn svg.ic{width:17px;height:17px}
 .nearest-btn:hover{transform:translateY(-2px)}
@@ -664,20 +661,13 @@ html.dark .details-btn svg.ic{color:var(--gold2)}
       <div>
         <span class="eyebrow"><span class="pulse"></span> الدليل الطبي لمحافظة كفر الشيخ</span>
         <h1>دوّر على دكتورك في كفر الشيخ<br>وكلّم <span class="hl">العيادة<svg viewBox="0 0 200 12" preserveAspectRatio="none"><path d="M3 9C60 3 140 3 197 8" stroke="#C9A227" stroke-width="5" fill="none" stroke-linecap="round"/></svg></span> بسهولة</h1>
-        <p class="lead">اكتب اسم الدكتور أو التخصص أو حتى العرض اللي حاسس بيه، واختار مركزك، وهتلاقي رقم العيادة والواتساب والعنوان والمواعيد.</p>
+        <p class="lead">اكتب اسم الدكتور أو التخصص، واختار مركزك، وهتلاقي رقم العيادة والواتساب والعنوان والمواعيد.</p>
         <form class="search-card" onsubmit="heroGo();return false">
-          <label class="search-field"><span data-ic="search"></span><input id="heroSearch" type="search" placeholder="اسم الدكتور أو التخصص أو العرض… مثال: وجع ضرس"></label>
+          <label class="search-field"><span data-ic="search"></span><input id="heroSearch" type="search" placeholder="اسم الدكتور أو التخصص… مثال: عظام"></label>
           <label class="search-sel"><span data-ic="pin"></span><select id="heroCenter"></select></label>
           <button class="search-btn" type="submit"><span data-ic="search"></span> دوّر</button>
         </form>
-        <div class="sym-row">
-          <span class="sym-label">بحث بالأعراض:</span>
-          <button class="sym-chip" onclick="symptomGo('وجع ضرس')">وجع ضرس؟</button>
-          <button class="sym-chip" onclick="symptomGo('صداع')">صداع؟</button>
-          <button class="sym-chip" onclick="symptomGo('كحة')">كحة؟</button>
-          <button class="sym-chip" onclick="symptomGo('وجع ظهر')">وجع ظهر؟</button>
-          <button class="sym-chip" onclick="symptomGo('نظر ضعيف')">نظر ضعيف؟</button>
-          <button class="sym-chip" onclick="symptomGo('حساسية جلد')">حساسية جلد؟</button>
+        <div class="hero-row">
           <button class="nearest-btn" onclick="nearestCenter()"><span data-ic="pin"></span> الأقرب ليا</button>
         </div>
       </div>
@@ -1312,13 +1302,9 @@ function quickSpec(id){curSpec=id;go('doctors');syncSpecChips()}
 function centerGo(c){$('docCenter').value=c;curSpec='all';go('doctors');syncSpecChips()}
 function heroGo(){
   const q=$('heroSearch').value.trim(),c=$('heroCenter').value;
-  const sym=symptomSpec(q);
   $('docCenter').value=c;
-  if(sym){curSpec=sym;$('docSearch').value='';go('doctors');syncSpecChips();
-    toast('عرضنا لك دكاترة '+specOf(sym).name+' — كلّم العيادة على طول');}
-  else{$('docSearch').value=q;curSpec='all';go('doctors');syncSpecChips();}
+  $('docSearch').value=q;curSpec='all';go('doctors');syncSpecChips();
 }
-function symptomGo(s){$('heroSearch').value=s;heroGo()}
 
 /* ================= DOCTORS ================= */
 function syncSpecChips(){
@@ -1356,7 +1342,7 @@ function renderDoctors(keepLimit){
     if(curGender!=='all'&&d.gender!==curGender)return false;
     if(d.price!=null&&d.price>maxPrice)return false;
     if(filt.open&&isOpenNow(d)!==true)return false;
-    if(q&&!(d.name.includes(q)||specOf(d.spec).name.includes(q)||d.center.includes(q)||(symptomSpec(q)&&d.spec===symptomSpec(q))))return false;
+    if(q&&!(d.name.includes(q)||specOf(d.spec).name.includes(q)||d.center.includes(q)))return false;
     return true;
   });
   const by={
@@ -1588,39 +1574,7 @@ function showTerms(){
 }
 
 
-/* ================= SYMPTOM SEARCH & NEAREST CENTER ================= */
-const SYMPTOMS=[
- ['dental',['وجع ضرس','ضرس','أسنان','اسنان','سنة','لثة','تقويم','زراعة','حشو']],
- ['neuro',['صداع','دوخة','دوار','تنميل','أعصاب','اعصاب','صرع','رعشة','ذاكرة','شلل']],
- ['chest',['كحة','سعال','ضيق نفس','صدر','ربو','حساسية صدر','بلغم']],
- ['cardio',['وجع قلب','قلب','خفقان','ضغط','شرايين','قسطرة','دعامة']],
- ['eye',['نظر','عين','عيون','ليزك','مياه بيضاء','رؤية','شبكية']],
- ['ent',['أذن','اذن','سمع','زور','حلق','لوز','جيوب أنفية','أنف','انف','طنين']],
- ['derma',['جلد','حساسية جلد','حساسية','شعر','بشرة','حب شباب','أكزيما','اكزيما','صدفية','تساقط']],
- ['ortho',['عضم','عظام','مفاصل','ظهر','ركبة','كسور','كسر','غضروف','عمود فقري','كتف']],
- ['obgyn',['حمل','ولادة','نسا','نساء','توليد','دورة','عقم','حقن مجهري']],
- ['peds',['طفل','أطفال','اطفال','سخونية طفل','حديثي الولادة','رضيع','تطعيم']],
- ['internal',['بطن','معدة','قولون','كبد','حموضة','إسهال','اسهال','قيء','ترجيع']],
- ['endo',['سكر','غدة','غدد','درقية','هرمون']],
- ['kidney',['كلى','غسيل كلى','حصوات كلى']],
- ['uro',['بول','مسالك','بروستاتا','حصوة','مثانة']],
- ['psych',['نفسية','اكتئاب','قلق','توتر','أرق','ارق','وسواس','إدمان','ادمان']],
- ['nutrition',['وزن','تخسيس','سمنة','رجيم','نحافة','تغذية']],
- ['surgery',['جراحة','فتق','مرارة','زايدة','بواسير','سمنة مفرطة']],
- ['onco',['ورم','أورام','اورام','سرطان','كيماوي']],
- ['plastic',['تجميل','بوتوكس','فيلر','شد وجه']],
- ['vascular',['دوالي','أوعية','اوعية','جلطة','قدم سكري']],
- ['physio',['علاج طبيعي','تأهيل','تاهيل','شد عضلي','تيبس']],
- ['family',['طب أسرة','طب اسرة','كشف عام','فحص شامل']]
-];
-function symptomSpec(q){
-  if(!q)return null;
-  const t=String(q).trim();
-  for(const pair of SYMPTOMS){
-    for(const w of pair[1]){if(t.indexOf(w)>=0)return pair[0]}
-  }
-  return null;
-}
+/* ================= NEAREST CENTER ================= */
 const CENTER_COORDS={
  'كفر الشيخ':[31.1107,30.9388],'دسوق':[31.1341,30.6446],'فوه':[31.2039,30.5483],'مطوبس':[31.297,30.5222],
  'بلطيم':[31.5528,31.0868],'الحامول':[31.3115,31.1477],'بيلا':[31.1747,31.2204],'الرياض':[31.239,30.944],
