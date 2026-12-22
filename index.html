@@ -13,7 +13,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://doktorna-kfs.vercel.app/img/logo-full.webp">
 <link rel="icon" type="image/webp" href="img/logo.webp">
-<link rel="apple-touch-icon" href="img/logo.webp">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0A1F44">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="دكتورنا">
+<link rel="apple-touch-icon" href="/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -609,6 +615,21 @@ html.dark .details-btn svg.ic{color:var(--gold2)}
 .place-head>div{min-width:0;flex:1 1 auto}
 .place-head h3{padding-inline-end:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:normal}
 @media(max-width:430px){.doc-top h3{font-size:17px}.act-btn{font-size:13.5px}}
+
+/* ===== PWA install banner ===== */
+.pwa-banner{position:fixed;bottom:20px;inset-inline-start:18px;z-index:75;display:none;align-items:center;gap:12px;max-width:min(400px,calc(100% - 36px));background:linear-gradient(150deg,var(--navy2),var(--navy));color:#fff;border:1.5px solid rgba(201,162,39,.65);border-radius:18px;padding:12px 14px;box-shadow:var(--shadow-lg);animation:fadeUp .45s ease both}
+.pwa-banner.show{display:flex}
+.pwa-banner img{width:46px;height:46px;border-radius:12px;flex:none}
+.pwa-banner .pwa-txt{flex:1;min-width:0}
+.pwa-banner .pwa-txt b{display:block;font-family:var(--font-h);font-size:16px;line-height:1.4}
+.pwa-banner .pwa-txt span{display:block;font-size:13px;color:#C9D7F2;line-height:1.6}
+.pwa-install{flex:none;background:var(--gold-grad);color:var(--navy);font-weight:800;font-size:15px;border-radius:13px;padding:12px 18px;min-height:48px;transition:.2s}
+.pwa-install:hover{transform:translateY(-1px)}
+.pwa-close{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#C9D7F2;background:rgba(255,255,255,.08)}
+.pwa-close svg.ic{width:17px;height:17px}
+@media(max-width:899px){
+  .pwa-banner{bottom:calc(88px + env(safe-area-inset-bottom));inset-inline:14px;max-width:none}
+}
 </style>
 </head>
 <body>
@@ -1775,6 +1796,78 @@ function init(){
   openDoctorFromHash();
 }
 init();
+</script>
+
+<div class="pwa-banner" id="pwaBanner" role="dialog" aria-label="تثبيت تطبيق دكتورنا">
+  <img src="/icon-192.png" alt="دكتورنا كفر الشيخ">
+  <div class="pwa-txt">
+    <b>ثبّت تطبيق دكتورنا</b>
+    <span id="pwaHint">خليه على شاشة موبايلك وافتحه بضغطة واحدة</span>
+  </div>
+  <button class="pwa-install" id="pwaInstallBtn" onclick="pwaInstall()">ثبّت التطبيق</button>
+  <button class="pwa-close" onclick="pwaDismiss()" aria-label="إغلاق"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<script>
+/* ================= PWA: install prompt + service worker ================= */
+(function(){
+  var deferredPrompt=null;
+  var banner=document.getElementById('pwaBanner');
+  var hint=document.getElementById('pwaHint');
+  var btn=document.getElementById('pwaInstallBtn');
+  function isStandalone(){
+    return window.matchMedia('(display-mode: standalone)').matches ||
+           window.navigator.standalone===true;
+  }
+  function dismissed(){
+    try{
+      var t=+localStorage.getItem('doktorna_pwa_dismissed')||0;
+      return Date.now()-t<14*24*60*60*1000; /* ask again after 14 days */
+    }catch(e){return false}
+  }
+  function show(){ if(!isStandalone()&&!dismissed()) banner.classList.add('show'); }
+  function hide(){ banner.classList.remove('show'); }
+
+  window.pwaDismiss=function(){
+    hide();
+    try{localStorage.setItem('doktorna_pwa_dismissed',String(Date.now()))}catch(e){}
+  };
+  window.pwaInstall=function(){
+    if(!deferredPrompt){hide();return}
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(function(choice){
+      if(choice.outcome==='accepted'){hide();}
+      else{window.pwaDismiss();}
+      deferredPrompt=null;
+    });
+  };
+
+  /* Android / Chrome: capture the native install prompt */
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault();
+    deferredPrompt=e;
+    setTimeout(show,2500);
+  });
+  window.addEventListener('appinstalled',function(){
+    hide();deferredPrompt=null;
+  });
+
+  /* iOS Safari: no install prompt exists, show manual instructions */
+  var ua=window.navigator.userAgent;
+  var isIOS=/iPhone|iPad|iPod/.test(ua)||
+            (navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var isSafari=/Safari/.test(ua)&&!/CriOS|FxiOS|EdgiOS/.test(ua);
+  if(isIOS&&isSafari&&!isStandalone()){
+    btn.style.display='none';
+    hint.textContent='دوس زرار المشاركة ⤴ تحت، وبعدين «إضافة إلى الشاشة الرئيسية»';
+    setTimeout(show,2500);
+  }
+
+  if('serviceWorker' in navigator){
+    window.addEventListener('load',function(){
+      navigator.serviceWorker.register('/sw.js').catch(function(){});
+    });
+  }
+})();
 </script>
 </body>
 </html>
