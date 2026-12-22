@@ -1161,16 +1161,6 @@ function distKm(a,b){
   const s=Math.sin(dLa/2)*Math.sin(dLa/2)+Math.cos(a[0]*Math.PI/180)*Math.cos(b[0]*Math.PI/180)*Math.sin(dLo/2)*Math.sin(dLo/2);
   return 2*6371*Math.asin(Math.sqrt(s));
 }
-function fmtDist(km){
-  if(km<1)return arNum(Math.max(10,Math.round(km*100)*10))+' متر';
-  if(km<10)return km.toLocaleString('ar-EG',{minimumFractionDigits:1,maximumFractionDigits:1})+' كم';
-  return arNum(Math.round(km))+' كم';
-}
-function distChip(dist){
-  if(dist==null)return '';
-  const label='على بعد '+fmtDist(dist)+' تقريبًا';
-  return '<span class="pill dist">'+icon('pin')+label+'</span>';
-}
 function loadMoreHTML(scope,rest){
   return '<button class="load-more-btn" onclick="loadMore(\''+scope+'\')">عرض المزيد <small>باقي '+arNum(rest)+'</small></button>';
 }
@@ -1186,7 +1176,7 @@ function docCard(d,dist){
   +'<span class="doc-spec" style="color:'+sp.c+'">'+icon(sp.icon)+esc(sp.name)+'</span>'
   +'<div class="doc-degree">'+esc(d.degree)+(d.exp?' · خبرة '+arNum(d.exp)+' سنة':'')+'</div></div>'
   +'<button class="fav-btn'+(fav?' on':'')+'" onclick="toggleFavDoc(\''+d.id+'\',event)" aria-label="المفضلة">'+icon('heart')+'</button></div>'
-  +'<div class="doc-meta">'+statusPill(d)+distChip(dist)+'<span class="pill">'+icon('phone')+'<span dir="ltr">'+esc(d.phone)+'</span></span></div>'
+  +'<div class="doc-meta">'+statusPill(d)+'<span class="pill">'+icon('phone')+'<span dir="ltr">'+esc(d.phone)+'</span></span></div>'
   +'<p class="doc-addr">'+icon('pin')+'<span>'+esc(d.address)+'</span></p>'
   +'<div class="doc-foot">'
   +(d.price!=null
@@ -1210,7 +1200,7 @@ function placeCard(p,dist){
   +'<button class="fav-btn'+(fav?' on':'')+'" onclick="toggleFavPlace(\''+p.id+'\',event)" aria-label="المفضلة">'+icon('heart')+'</button></div>'
   +'<div class="doc-meta"><span class="pill '+typePillClass(p.type)+'">'+icon(cat.icon)+esc(p.type)+'</span>'
   +(p.duty&&p.cat==='pharmacies'?'<span class="pill online">'+icon('moon')+'مناوبة الليلة</span>':'')
-  +statusPill(p)+distChip(dist)+(p.rating?ratingPill(p.rating,p.reviews):'')+'</div>'
+  +statusPill(p)+(p.rating?ratingPill(p.rating,p.reviews):'')+'</div>'
   +'<p class="doc-addr">'+icon('pin')+'<span>'+esc(p.address)+'</span></p>'
   +(p.note?'<p class="place-note'+(p.closed?' danger':'')+'">'+esc(p.note)+'</p>':'')
   +'<div class="doc-foot">'
@@ -1615,7 +1605,7 @@ const CENTER_COORDS={
  'بلطيم':[31.5528,31.0868],'الحامول':[31.3115,31.1477],'بيلا':[31.1747,31.2204],'الرياض':[31.239,30.944],
  'سيدي سالم':[31.2713,30.7862],'قلين':[31.0475,30.851]
 };
-/* village coordinates audited 2026-12-22 vs geocoder/Wikipedia/OSM listings (for «الأقرب ليك» sorting; distances shown as تقريبية);
+/* village coordinates audited 2026-12-22 vs geocoder/Wikipedia/OSM listings (for «الأقرب ليك» sorting; sorting only, no distances shown);
    villages not listed fall back to their center centroid */
 const VILLAGE_COORDS={
  'برج البرلس':[31.582,30.988],'المصيف':[31.597,31.109],'الساحل القبلي':[31.553,31.09],'الشهابية':[31.584,31.148],
@@ -1665,7 +1655,7 @@ function geoStatusHTML(){
   if(!geoPos)return '';
   let h=icon('pin')+'<span>موقعك الحالي: أقرب منطقة <b>'+esc(geoAreaName||'')+'</b>';
   if(geoAccuracy!=null&&geoAccuracy>300)h+=' — دقة الموقع ضعيفة (حوالي '+arNum(Math.round(geoAccuracy))+' متر)، فعّل GPS وجرّب تاني';
-  h+=' — المسافة هنا تقريبية (خط مستقيم)، ومسافة الطريق في الخريطة ممكن تختلف شوية</span><button class="geo-retry" onclick="refreshGeo()">تحديث موقعي</button>';
+  h+=' — مرتبين من الأقرب ليك، ودوس الاتجاهات عشان الخريطة توصلك</span><button class="geo-retry" onclick="refreshGeo()">تحديث موقعي</button>';
   return h;
 }
 function renderGeoStatus(){
@@ -1707,7 +1697,7 @@ function toggleNearest(scope){
   const apply=()=>{
     if(scope==='doc')nearestDoc=true;else nearestSvc=true;
     rerender();
-    toast('رتبناهم من الأقرب لموقعك الحالي ('+(geoAreaName||'')+') — المسافات تقريبية');
+    toast('رتبناهم من الأقرب لموقعك الحالي ('+(geoAreaName||'')+')');
   };
   toast('بنحدد موقعك الحالي…');
   requestGeo(apply,function(){
