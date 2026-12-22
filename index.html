@@ -7,8 +7,13 @@
 <meta name="description" content="ابحث عن طبيب وكلّم العيادة على طول، واعرف أقرب صيدلية مناوبة ومستشفى ومعمل تحاليل في كل مراكز محافظة كفر الشيخ.">
 <meta property="og:title" content="دكتورنا كفر الشيخ">
 <meta property="og:description" content="صحتك وصحة أسرتك في مكان واحد — أطباء، مستشفيات، صيدليات، معامل وأشعة في كل مراكز كفر الشيخ.">
-<meta property="og:image" content="https://doktorna-kfs.vercel.app/img/hero.webp">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A1F44'/%3E%3Cpath d='M14 52V30a18 18 0 0 1 36 0v22' fill='none' stroke='%23E3C565' stroke-width='4'/%3E%3Cpath d='M29 25h6v6h6v6h-6v6h-6v-6h-6v-6h6z' fill='%23C9A227'/%3E%3C/svg%3E">
+<meta property="og:image" content="https://doktorna-kfs.vercel.app/img/logo-full.webp">
+<meta property="og:image:width" content="688">
+<meta property="og:image:height" content="1200">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://doktorna-kfs.vercel.app/img/logo-full.webp">
+<link rel="icon" type="image/webp" href="img/logo.webp">
+<link rel="apple-touch-icon" href="img/logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -64,8 +69,8 @@ header.site{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--
 header.site::after{content:"";display:block;height:2px;background:var(--gold-grad)}
 .hd{display:flex;align-items:center;gap:14px;padding:12px 0}
 .logo{display:flex;align-items:center;gap:11px;text-align:start}
-.logo-mark{width:46px;height:46px;flex:none;border-radius:14px;background:linear-gradient(150deg,var(--navy2),var(--navy));display:grid;place-items:center;color:var(--gold2);box-shadow:0 8px 18px rgba(10,31,68,.28);border:1px solid rgba(201,162,39,.45)}
-.logo-mark svg{width:27px;height:27px}
+.logo-mark{width:50px;height:50px;flex:none;border-radius:50%;background:#fff;display:block;overflow:hidden;box-shadow:0 8px 18px rgba(10,31,68,.28);border:2px solid rgba(201,162,39,.55)}
+.logo-mark img{width:100%;height:100%;display:block;object-fit:cover;border-radius:50%}
 .logo b{font-family:var(--font-h);font-size:21px;font-weight:700;display:block;line-height:1.15;color:var(--ink)}
 .logo small{font-size:11.5px;color:var(--gold-deep);font-weight:600;letter-spacing:.2px}
 html.dark .logo small{color:var(--gold2)}
@@ -593,7 +598,7 @@ html.dark .details-btn svg.ic{color:var(--gold2)}
   <div class="wrap">
     <div class="hd">
       <button class="logo" onclick="go('home')" aria-label="دكتورنا كفر الشيخ">
-        <span class="logo-mark"><svg viewBox="0 0 64 64" fill="none"><path d="M10 56V31a22 22 0 0 1 44 0v25" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M29.5 23h5v7.5H42v5h-7.5V43h-5v-7.5H22v-5h7.5z" fill="#C9A227"/></svg></span>
+        <span class="logo-mark"><img src="img/logo.webp" alt="شعار دكتورنا كفر الشيخ" width="50" height="50"></span>
         <span><b>دكتورنا</b><small>كفر الشيخ · الدليل الطبي</small></span>
       </button>
       <nav class="main" id="mainNav">
@@ -835,7 +840,7 @@ html.dark .details-btn svg.ic{color:var(--gold2)}
     <div class="ft">
       <div>
         <span class="logo">
-          <span class="logo-mark"><svg viewBox="0 0 64 64" fill="none"><path d="M10 56V31a22 22 0 0 1 44 0v25" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M29.5 23h5v7.5H42v5h-7.5V43h-5v-7.5H22v-5h7.5z" fill="#C9A227"/></svg></span>
+          <span class="logo-mark"><img src="img/logo.webp" alt="شعار دكتورنا كفر الشيخ" width="50" height="50"></span>
           <span><b>دكتورنا</b><small style="color:#E3C565">كفر الشيخ · الدليل الطبي</small></span>
         </span>
         <p>دليلك الطبي لمحافظة كفر الشيخ: أطباء ببيانات تواصل كاملة، مستشفيات حكومية وخاصة وجامعية، صيدليات ومناوبات، معامل وأشعة — في المراكز العشرة كلها.</p>
