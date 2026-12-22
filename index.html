@@ -551,6 +551,11 @@ html.dark .hours-table>div.today span,html.dark .hours-table>div.today b{color:v
 html.dark .nearest-btn.on{border-color:var(--gold)}
 .count-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:22px 0 16px}
 .count-row .results-count{margin:0}
+.geo-status{display:none;align-items:center;gap:8px;flex-wrap:wrap;margin:-6px 0 14px;font-size:13.5px;font-weight:700;color:var(--muted,#5B6B82)}
+.geo-status.show{display:flex}
+.geo-status b{color:var(--navy)}
+html.dark .geo-status b{color:var(--gold2)}
+.geo-retry{border:1.5px solid var(--gold);background:transparent;color:inherit;border-radius:99px;padding:4px 14px;font-weight:800;font-size:13px;font-family:inherit;cursor:pointer;min-height:32px}
 .pill.dist{background:#FBF3DC;color:#8A6D10}
 html.dark .pill.dist{background:#3A2F0E;color:var(--gold2)}
 .load-more-wrap{text-align:center;padding:2px 0 42px}
@@ -780,6 +785,7 @@ html.dark .details-btn svg.ic{color:var(--gold2)}
     <div class="active-chips" id="activeChips"></div>
     <div class="count-row"><p class="results-count" id="docCount"></p>
       <button class="nearest-btn" id="docNearestBtn" onclick="toggleNearest('doc')"><span data-ic="pin"></span> الأقرب ليك</button></div>
+    <div class="geo-status" id="docGeoStatus"></div>
     <div class="grid3" id="docGrid"></div>
     <div class="load-more-wrap" id="docMore"></div>
   </div>
@@ -812,6 +818,7 @@ html.dark .details-btn svg.ic{color:var(--gold2)}
     <div class="chips" id="svcTypeChips" style="padding-top:14px"></div>
     <div class="count-row"><p class="results-count" id="svcCount"></p>
       <button class="nearest-btn" id="svcNearestBtn" onclick="toggleNearest('svc')"><span data-ic="pin"></span> الأقرب ليك</button></div>
+    <div class="geo-status" id="svcGeoStatus"></div>
     <div class="place-grid" id="svcGrid" style="padding-bottom:30px"></div>
     <div class="load-more-wrap" id="svcMore"></div>
   </div>
@@ -1785,7 +1792,11 @@ function isOpenNow(o){
 }
 function initials(name){const p=name.replace('د. ','').split(' ');return (p[0][0]||'')+(p[1]?p[1][0]:'')}
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2800)}
-function mapLink(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+' محافظة كفر الشيخ')}
+function mapLink(q,coords){
+  const dest=coords?coords[0]+','+coords[1]:encodeURIComponent(q+' محافظة كفر الشيخ');
+  const origin=(typeof geoPos!=='undefined'&&geoPos)?'&origin='+geoPos[0]+','+geoPos[1]:'';
+  return 'https://www.google.com/maps/dir/?api=1'+origin+'&destination='+dest+'&travelmode=driving';
+}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function arNum(n){return Number(n).toLocaleString('ar-EG')}
 </script>
@@ -1814,13 +1825,13 @@ function distKm(a,b){
   return 2*6371*Math.asin(Math.sqrt(s));
 }
 function fmtDist(km){
-  if(km<1)return arNum(Math.max(100,Math.round(km*10)*100))+' متر';
+  if(km<1)return arNum(Math.max(10,Math.round(km*100)*10))+' متر';
   if(km<10)return km.toLocaleString('ar-EG',{minimumFractionDigits:1,maximumFractionDigits:1})+' كم';
   return arNum(Math.round(km))+' كم';
 }
 function distChip(dist){
   if(dist==null)return '';
-  const label=dist<0.25?'قريب منك تقريبًا':'على بعد '+fmtDist(dist)+' تقريبًا';
+  const label='على بعد '+fmtDist(dist)+' تقريبًا';
   return '<span class="pill dist">'+icon('pin')+label+'</span>';
 }
 function loadMoreHTML(scope,rest){
@@ -1869,7 +1880,7 @@ function placeCard(p,dist){
   +(p.phone?'<a class="mini-btn" href="tel:'+esc(p.phone)+'">'+icon('phone')+'<span dir="ltr">'+esc(p.phone)+'</span></a>'
            :'<span class="mini-btn" style="opacity:.65">'+icon('phone')+'الرقم غير متاح</span>')
   +(p.phone2?'<a class="mini-btn" href="tel:'+esc(p.phone2)+'">'+icon('phone')+'<span dir="ltr">'+esc(p.phone2)+'</span></a>':'')
-  +'<a class="mini-btn" style="margin-inline-start:auto" href="'+mapLink(p.name+' '+p.address+' '+p.center)+'" target="_blank" rel="noopener">'+icon('pin')+'الاتجاهات</a>'
+  +'<a class="mini-btn" style="margin-inline-start:auto" href="'+mapLink(p.name+' '+p.address+' '+p.center,PLACE_COORDS[p.name])+'" target="_blank" rel="noopener">'+icon('pin')+'الاتجاهات</a>'
   +'</div></article>';
 }
 const emptyHTML=(ic,t,s)=>'<div class="empty"><div class="e-ic">'+icon(ic)+'</div><h3>'+t+'</h3><p>'+s+'</p></div>';
@@ -2263,39 +2274,40 @@ function symptomSpec(q){
   return null;
 }
 const CENTER_COORDS={
- 'كفر الشيخ':[31.1107,30.9388],'دسوق':[31.1350,30.6440],'فوه':[31.2130,30.5660],
- 'مطوبس':[31.2970,30.5160],'بلطيم':[31.5540,31.0930],'الحامول':[31.1900,31.1700],
- 'بيلا':[31.1730,31.2300],'الرياض':[31.0830,31.1830],'سيدي سالم':[31.2000,30.7830],
- 'قلين':[31.0330,30.8500]
+ 'كفر الشيخ':[31.1107,30.9388],'دسوق':[31.1341,30.6446],'فوه':[31.2039,30.5483],'مطوبس':[31.297,30.5222],
+ 'بلطيم':[31.5528,31.0868],'الحامول':[31.3115,31.1477],'بيلا':[31.1747,31.2204],'الرياض':[31.239,30.944],
+ 'سيدي سالم':[31.2713,30.7862],'قلين':[31.0475,30.851]
 };
-/* approximate village coordinates (for «الأقرب ليك» sorting only — distances shown as تقريبية);
+/* village coordinates audited 2026-12-22 vs geocoder/Wikipedia/OSM listings (for «الأقرب ليك» sorting; distances shown as تقريبية);
    villages not listed fall back to their center centroid */
 const VILLAGE_COORDS={
- 'برج البرلس':[31.585,31.065],'المصيف':[31.565,31.115],'الساحل القبلي':[31.500,31.100],
- 'الشهابية':[31.480,31.060],'الشيخ مبارك':[31.520,31.130],'الربع':[31.440,31.120],'الخاشعة':[31.420,31.050],
- 'مسير':[31.130,30.990],'شنو':[31.090,31.000],'سيدي غازي':[31.020,30.990],
- 'القنطرة البيضاء':[31.105,30.925],'تقسيم 2':[31.115,30.945],'المحاربين الجديدة':[31.120,30.950],
- 'روينة':[31.100,30.960],'الحمراوي':[31.090,30.930],'دقلت':[31.150,30.900],'المرابعين':[31.160,30.920],
- 'أريمون':[31.130,30.870],'كفر الطايفة':[31.060,30.900],'صندلا':[31.050,30.990],
- 'شباس الشهداء':[31.200,30.710],'سنهور المدينة':[31.180,30.680],'محلة دياي':[31.090,30.660],
- 'شباس الملح':[31.160,30.600],'العجوزين':[31.160,30.660],'منية جناج':[31.140,30.610],
- 'كفر إبراهيم':[31.170,30.630],'المندورة':[31.200,30.630],'أبو مندور':[31.190,30.600],
- 'شابة':[31.150,30.700],'محلة أبو علي':[31.110,30.630],'كفر مجر':[31.070,30.680],'لاصيفر البلد':[31.100,30.700],
- 'السالمية':[31.220,30.580],'سنديون':[31.240,30.600],'قبريط':[31.190,30.540],'عربان':[31.230,30.630],
- 'أبو دراز':[31.200,30.590],'عزبة عمرو':[31.260,30.550],'إبيانة':[31.280,30.540],'وقف قبلي':[31.320,30.500],
- 'أبو غنيمة':[31.270,30.720],'دمرو الحدادي':[31.240,30.760],'شالما':[31.230,30.830],'إصلاح شالما':[31.240,30.850],
- 'منشأة عباس':[31.170,30.740],'سد خميس':[31.210,30.710],'الورق':[31.160,30.800],
- 'قلين البلد':[31.020,30.860],'طويلة نشرت':[31.060,30.900],'شباس عمير':[31.080,30.880],
- 'المنشأة الكبرى':[31.000,30.800],'المنشأة الصغرى':[31.010,30.820],'ميت الديبة':[30.980,30.870],'البكاتوش':[31.050,30.830],
- 'الزعفران':[31.280,31.130],'تريان':[31.220,31.100],'الحلافي':[31.160,31.130],'الأبعادية':[31.140,31.200],
- 'الكفر الشرقي':[31.170,31.220],'المنصور':[31.240,31.200],'تيرة':[31.130,31.080],'غرب تيرة':[31.130,31.060],'بطيطة':[31.200,31.080],
- 'كفر الجرايدة':[31.200,31.270],'الجرايدة':[31.190,31.260],'الكوم الطويل':[31.150,31.270],
- 'إبشان':[31.130,31.200],'حاذق':[31.160,31.190],'كفر العجمي':[31.180,31.300],
- 'الحصفة':[31.060,31.150],'أم سن':[31.100,31.160],'أبو مصطفى':[31.070,31.170],'الرصيف':[31.090,31.200],
- 'الضبعة':[31.060,31.190],'أبو رية':[31.100,31.210],'بقلولة':[31.050,31.160],'الرغامة':[31.110,31.180],
- 'المثلث':[31.080,31.140],'العمدان':[31.120,31.200]
+ 'برج البرلس':[31.582,30.988],'المصيف':[31.597,31.109],'الساحل القبلي':[31.553,31.09],'الشهابية':[31.584,31.148],
+ 'الشيخ مبارك':[31.592,31.08],'الربع':[31.57,31.055],'الخاشعة':[31.491,31.154],'مسير':[31.064,31.003],
+ 'شنو':[31.055,30.92],'سيدي غازي':[31.211,31.051],'القنطرة البيضاء':[31.115,30.96],'تقسيم 2':[31.113,30.948],
+ 'المحاربين الجديدة':[31.115,30.94],'روينة':[31.106,30.899],'الحمراوي':[31.105,30.935],'دقلت':[31.172,30.947],
+ 'المرابعين':[31.154,30.996],'أريمون':[31.181,30.904],'كفر الطايفة':[31.094,30.979],'صندلا':[31.156,30.836],
+ 'شباس الشهداء':[31.0911,30.7471],'سنهور المدينة':[31.1158,30.7305],'محلة دياي':[31.0364,30.737],'شباس الملح':[31.1951,30.6563],
+ 'العجوزين':[31.1657,30.7591],'منية جناج':[31.0192,30.7407],'كفر إبراهيم':[31.125,30.6512],'المندورة':[31.2192,30.674],
+ 'أبو مندور':[31.2179,30.7026],'شابة':[31.1836,30.7754],'محلة أبو علي':[31.0983,30.6934],'كفر مجر':[31.084,30.707],
+ 'لاصيفر البلد':[31.1839,30.72],'السالمية':[31.1815,30.6019],'سنديون':[31.2319,30.5153],'قبريط':[31.201,30.583],
+ 'عربان':[31.2219,30.5663],'أبو دراز':[31.2249,30.6241],'عزبة عمرو':[31.3025,30.5591],'إبيانة':[31.3111,30.5247],
+ 'وقف قبلي':[31.3805,30.4341],'أبو غنيمة':[31.278,30.635],'دمرو الحدادي':[31.342,30.805],'شالما':[31.234,30.876],
+ 'إصلاح شالما':[31.331,30.875],'منشأة عباس':[31.263,30.875],'سد خميس':[31.267,30.684],'الورق':[31.207,30.845],
+ 'قلين البلد':[31.048,30.851],'طويلة نشرت':[31.109,30.832],'شباس عمير':[31.097,30.794],'المنشأة الكبرى':[31.05,30.908],
+ 'المنشأة الصغرى':[31.081,30.851],'ميت الديبة':[31.113,30.846],'البكاتوش':[31.058,30.8],'الزعفران':[31.2575,31.1677],
+ 'تريان':[31.313,31.14],'الحلافي':[31.306,31.143],'الأبعادية':[31.3736,31.1198],'الكفر الشرقي':[31.2825,31.1573],
+ 'المنصور':[31.413,31.108],'تيرة':[31.4644,31.1126],'غرب تيرة':[31.4644,31.1126],'بطيطة':[31.142,31.037],
+ 'كفر الجرايدة':[31.2237,31.2761],'الجرايدة':[31.226,31.273],'الكوم الطويل':[31.1993,31.0873],'إبشان':[31.1695,31.1643],
+ 'حاذق':[31.2001,31.1908],'كفر العجمي':[31.1393,31.2441],'الحصفة':[31.294,30.954],'أم سن':[31.302,30.989],
+ 'أبو مصطفى':[31.295,30.934],'الرصيف':[31.414,30.925],'الضبعة':[31.264,30.92],'أبو رية':[31.231,30.978],
+ 'بقلولة':[31.202,30.922],'الرغامة':[31.26,30.966],'المثلث':[31.281,30.937],'العمدان':[31.221,30.887]
+};
+const PLACE_COORDS={
+ 'صيدليات العزبي — كفر الشيخ':[31.1158,30.9606],
+ 'صيدلية العزبي — دسوق':[31.1296,30.6478]
 };
 function placeCoords(p){
+  if(PLACE_COORDS[p.name])return PLACE_COORDS[p.name];
   return (p.village&&(VILLAGE_COORDS[p.village+'|'+p.center]||VILLAGE_COORDS[p.village]))||CENTER_COORDS[p.center];
 }
 function syncNearestBtns(){
@@ -2307,6 +2319,50 @@ function syncNearestBtns(){
     sb.innerHTML=icon('pin')+(nearestSvc?' الأقرب ليك ✓':' الأقرب ليك');
   }
 }
+let geoAccuracy=null,geoAreaName=null;
+function nearestAreaName(pos){
+  let best=null,bd=1e18;
+  const consider=(name,coords)=>{const d=distKm(pos,coords);if(d<bd){bd=d;best=name}};
+  for(const v in VILLAGE_COORDS)consider(v,VILLAGE_COORDS[v]);
+  for(const c in CENTER_COORDS)consider(c,CENTER_COORDS[c]);
+  return best;
+}
+function geoStatusHTML(){
+  if(!geoPos)return '';
+  let h=icon('pin')+'<span>موقعك الحالي: أقرب منطقة <b>'+esc(geoAreaName||'')+'</b>';
+  if(geoAccuracy!=null&&geoAccuracy>300)h+=' — دقة الموقع ضعيفة (حوالي '+arNum(Math.round(geoAccuracy))+' متر)، فعّل GPS وجرّب تاني';
+  h+=' — المسافة هنا تقريبية (خط مستقيم)، ومسافة الطريق في الخريطة ممكن تختلف شوية</span><button class="geo-retry" onclick="refreshGeo()">تحديث موقعي</button>';
+  return h;
+}
+function renderGeoStatus(){
+  const h=geoStatusHTML();
+  ['docGeoStatus','svcGeoStatus'].forEach(id=>{
+    const el=$(id);if(!el)return;
+    el.innerHTML=h;el.classList.toggle('show',!!geoPos);
+  });
+}
+function requestGeo(onOk,onErr){
+  if(!navigator.geolocation){onErr('unsupported');return}
+  navigator.geolocation.getCurrentPosition(function(pos){
+    geoPos=[pos.coords.latitude,pos.coords.longitude];
+    geoAccuracy=pos.coords.accuracy;
+    geoAreaName=nearestAreaName(geoPos);
+    renderGeoStatus();
+    onOk();
+  },function(err){onErr(err&&err.code)},{
+    enableHighAccuracy:true,timeout:15000,maximumAge:0
+  });
+}
+function refreshGeo(){
+  toast('بنحدّث موقعك الحالي…');
+  requestGeo(function(){
+    if(nearestDoc)renderDoctors();
+    if(nearestSvc)renderService();
+    toast('اتحدّث موقعك — أقرب منطقة: '+(geoAreaName||''));
+  },function(){
+    toast('مش قادرين نحدد موقعك — فعّل الموقع والـGPS وجرّب تاني');
+  });
+}
 function toggleNearest(scope){
   const on=scope==='doc'?nearestDoc:nearestSvc;
   const rerender=()=>{syncNearestBtns();if(scope==='doc')renderDoctors();else renderService()};
@@ -2316,35 +2372,35 @@ function toggleNearest(scope){
   }
   const apply=()=>{
     if(scope==='doc')nearestDoc=true;else nearestSvc=true;
-    rerender();toast('رتبناهم من الأقرب ليك — المسافات تقريبية');
+    rerender();
+    toast('رتبناهم من الأقرب لموقعك الحالي ('+(geoAreaName||'')+') — المسافات تقريبية');
   };
-  if(geoPos){apply();return}
-  if(!navigator.geolocation){toast('المتصفح مش بيدعم تحديد الموقع — اختار مركزك يدويًا من القايمة');return}
-  toast('بنحدد موقعك…');
-  navigator.geolocation.getCurrentPosition(function(pos){
-    geoPos=[pos.coords.latitude,pos.coords.longitude];apply();
-  },function(){
-    toast('مش قادرين نحدد موقعك — فعّل الموقع أو اختار مركزك يدويًا من القايمة');
-  },{timeout:8000,maximumAge:300000});
+  toast('بنحدد موقعك الحالي…');
+  requestGeo(apply,function(){
+    const el=$(scope==='doc'?'docGeoStatus':'svcGeoStatus');
+    if(el){
+      el.innerHTML=icon('pin')+'<span>مش قادرين نحدد موقعك — فعّل الموقع والـGPS في المتصفح، أو اختار مركزك يدويًا من القايمة</span>'
+        +'<button class="geo-retry" onclick="toggleNearest(\''+scope+'\')">جرّب تاني</button>';
+      el.classList.add('show');
+    }
+    toast('مش قادرين نحدد موقعك — فعّل الموقع وجرّب تاني');
+  });
 }
 function nearestCenter(){
-  if(!navigator.geolocation){toast('المتصفح مش بيدعم تحديد الموقع — اختار مركزك يدويًا');return}
-  toast('بنحدد موقعك…');
-  navigator.geolocation.getCurrentPosition(function(pos){
-    const la=pos.coords.latitude,lo=pos.coords.longitude;
-    geoPos=[la,lo];
+  toast('بنحدد موقعك الحالي…');
+  requestGeo(function(){
     let best=null,bd=1e18;
     for(const c in CENTER_COORDS){
-      const p=CENTER_COORDS[c],d=(la-p[0])*(la-p[0])+(lo-p[1])*(lo-p[1]);
+      const d=distKm(geoPos,CENTER_COORDS[c]);
       if(d<bd){bd=d;best=c}
     }
     if(!best){toast('معرفناش نحدد أقرب مركز — اختار مركزك يدويًا');return}
     $('heroCenter').value=best;$('docCenter').value=best;$('svcCenter').value=best;
     curSpec='all';go('doctors');syncSpecChips();
-    toast('أقرب مركز ليك: '+best+' — عرضنا لك دكاترته');
+    toast('موقعك الحالي قرب '+geoAreaName+' — أقرب مركز: '+best);
   },function(){
-    toast('مش قادرين نحدد موقعك — فعّل الموقع أو اختار مركزك يدويًا');
-  },{timeout:8000,maximumAge:300000});
+    toast('مش قادرين نحدد موقعك — فعّل الموقع والـGPS أو اختار مركزك يدويًا');
+  });
 }
 function openDoctorFromHash(){
   const m=location.hash.match(/^#doctor-(doc\d+)$/);
